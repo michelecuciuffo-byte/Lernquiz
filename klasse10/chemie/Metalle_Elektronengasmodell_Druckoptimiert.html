@@ -264,8 +264,10 @@ window.addEventListener('beforeprint',preparePrint);window.addEventListener('aft
   function clearTrail(){if(frame)cancelAnimationFrame(frame);frame=0;segments=[];overlay.replaceChildren();heldPointer=null;lastPoint=null;}
   function fade(now){frame=0;segments=segments.filter(s=>{const opacity=1-(now-s.time)/900;if(opacity<=0){s.line.remove();return false;}s.line.style.opacity=opacity;return true;});if(segments.length)frame=requestAnimationFrame(fade);}
   function drawSegment(a,b){if(!a||Math.hypot(b.x-a.x,b.y-a.y)<.5)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',a.x);line.setAttribute('y1',a.y);line.setAttribute('x2',b.x);line.setAttribute('y2',b.y);line.setAttribute('stroke','#ff2034');line.setAttribute('stroke-width','4');line.setAttribute('stroke-linecap','round');line.style.filter='drop-shadow(0 0 3px #ff2034)';overlay.append(line);segments.push({line,time:performance.now()});if(segments.length>250)segments.shift().line.remove();if(!frame)frame=requestAnimationFrame(fade);}
-  document.addEventListener('selectstart',e=>{if(mode==='laser'&&e.target.closest?.('.page'))e.preventDefault();});
-  document.addEventListener('pointerdown',e=>{if(mode!=='laser'||e.button!==0||!e.target.closest?.('.page'))return;heldPointer=e.pointerId;lastPoint={x:e.clientX,y:e.clientY};});
+  document.addEventListener('selectstart',e=>{if(mode==='laser'&&e.target.closest?.('.page'))e.preventDefault();},true);
+  document.addEventListener('selectionchange',()=>{if(mode==='laser'&&window.getSelection()?.rangeCount)window.getSelection().removeAllRanges();});
+  document.addEventListener('pointerdown',e=>{if(mode!=='laser'||e.button!==0||!e.target.closest?.('.page'))return;e.preventDefault();heldPointer=e.pointerId;lastPoint={x:e.clientX,y:e.clientY};},true);
+  document.addEventListener('mousedown',e=>{if(mode==='laser'&&e.button===0&&e.target.closest?.('.page'))e.preventDefault();},true);
   document.addEventListener('pointermove',e=>{if(heldPointer!==e.pointerId)return;const next={x:e.clientX,y:e.clientY};if(mode==='laser'&&e.target.closest?.('.page'))drawSegment(lastPoint,next);lastPoint=next;});
   for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>{if(heldPointer===e.pointerId){heldPointer=null;lastPoint=null;}});
   document.addEventListener('pointerleave',()=>{heldPointer=null;lastPoint=null;});
