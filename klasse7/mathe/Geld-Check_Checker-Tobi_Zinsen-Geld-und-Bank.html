@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Der Geld-Check · Zinsen verstehen</title>
+<style>
+:root{--ink:#203347;--muted:#526579;--blue:#245c8d;--green:#287451;--orange:#a85c20;--line:#dce5ed;--bg:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif}main{max-width:1000px;margin:auto;padding:28px 24px 60px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,41px);line-height:1.13;letter-spacing:-.7px}h2{font-size:24px;line-height:1.25}h3{font-size:18px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #e6a438;outline-offset:3px}header{background:#e5eff8;border:1px solid #c9ddec;border-radius:20px;padding:27px 30px;margin-bottom:24px} .kicker{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.sub{color:var(--muted);max-width:740px}.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.nav a{font-size:14px;color:var(--blue);text-decoration:none;background:white;border:1px solid #c9ddec;padding:6px 12px;border-radius:30px;font-weight:650}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 3px 12px #20334708}.section-label{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}.intro{background:#f1f6fb;padding:15px 18px;border-left:4px solid #6c9ac1;border-radius:4px 10px 10px 4px}.intro p:last-child{margin:0}.anim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.anim{border:1px solid var(--line);border-radius:13px;overflow:hidden}.anim.save{--accent:#287451;--tint:#edf6ef}.anim.loan{--accent:#a85c20;--tint:#fff4e8}.anim-head{background:var(--tint);padding:16px 17px 5px;color:var(--accent)}.anim-head h3{margin:0}.anim svg{display:block;width:100%;height:auto;background:var(--tint)}.anim .desc{padding:16px 17px}.anim button{background:var(--accent);color:white;border:0;border-radius:8px;padding:9px 13px;font-weight:700;font-size:14px}.anim button:disabled{opacity:.62;cursor:default}.anim .stage{margin:12px 0 8px;min-height:77px;color:var(--ink);font-size:14px;line-height:1.45}.anim .stage strong{color:var(--accent)}.anim .step-count{color:var(--muted);font-size:12px;margin-left:8px}.anim .permanent{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0}.transfer{opacity:0;transition:opacity .35s}.transfer.show{opacity:1}.coin{opacity:0}.coin.show{opacity:1}.balance{font-size:12px;font-weight:700;fill:var(--accent)}.bank-info{margin-top:16px;padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}.bank-info p:last-child{margin-bottom:0}.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.term{border:1px solid var(--line);border-radius:10px;padding:15px;background:#fbfcfe}.term b{font-size:19px;color:var(--blue)}.term strong{display:block;margin:4px 0}.term p{font-size:14px;margin:0}.term .example{font-weight:750;margin-top:9px;color:var(--blue)}.calc{background:#f0f6fc;border-radius:10px;padding:16px;margin-top:15px}.calc-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:700}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.4}.frac span:first-child{border-bottom:1px solid currentColor}.note{font-size:13px;color:var(--muted)}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#f0f5fa;border-radius:7px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--blue)}.progress{height:8px;border-radius:8px;background:#e6edf3;overflow:hidden;margin:12px 0 22px}.progress div{height:100%;background:#4b88b8;width:0;transition:width .25s}.category{font-size:13px;color:var(--blue);font-weight:750;margin-bottom:8px}.question{font-size:21px;font-weight:750;line-height:1.4;margin-bottom:15px}.options{display:grid;gap:9px}.option{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;border:1px solid #cbd9e5;background:white;border-radius:10px;padding:12px 14px;color:var(--ink)}.option:not(:disabled):hover{background:#edf5fc;border-color:#6295c0}.option .letter{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:6px;background:#eaf0f6;color:#315d83;font-weight:750;font-size:13px}.option.correct{background:#eaf6ed;border-color:#70a782;color:#205d3b}.option.wrong{background:#fdf0ee;border-color:#cf8c84;color:#9b3931}.option:disabled{cursor:default}.feedback{margin-top:13px;min-height:66px;padding:12px 14px;border-radius:9px;background:#f3f6f9;font-size:14px}.feedback.good{background:#eaf6ed;color:#205d3b}.feedback.bad{background:#fff3e8;color:#844c1c}.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.primary,.secondary{padding:9px 16px;border-radius:8px;font-weight:700;border:1px solid var(--blue);background:var(--blue);color:white}.primary:disabled{opacity:.4;cursor:default}.secondary{background:white;color:var(--blue);border-color:#cbd9e5}.trophies{display:flex;gap:12px;justify-content:center;margin:15px 0;flex-wrap:wrap}.award{width:93px;text-align:center;font-size:12px;color:var(--muted);font-weight:700}.award svg{display:block;width:46px;height:46px;margin:0 auto 4px;filter:grayscale(1);opacity:.28}.award.earned svg{filter:none;opacity:1;animation:pop .4s ease-out}.award.earned{color:var(--ink)}@keyframes pop{50%{transform:scale(1.15)}}.result{text-align:center;padding:8px 0}.result .score{font-size:38px;font-weight:800;color:var(--blue)}.review{text-align:left;margin:20px 0}.review details{border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin:7px 0}.review summary{cursor:pointer;font-weight:650}.review p{font-size:14px;margin:8px 0 0}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:25px} [hidden]{display:none!important}@media(max-width:670px){main{padding:14px 12px 35px}header,.panel{padding:18px}.anim-grid,.terms{grid-template-columns:1fr}.anim .stage{min-height:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media print{body{background:white}main{padding:0}header,.panel{box-shadow:none;break-inside:avoid}.nav,button,.controls{display:none!important}.anim-grid{grid-template-columns:1fr 1fr}.transfer{opacity:1}.coin{display:none}}
+.year-calendar{opacity:0;pointer-events:none;transition:opacity .25s}.year-calendar.show{opacity:1}.year-calendar .month{font-size:11px;font-weight:700;fill:var(--accent)}.year-calendar .year-number{font-size:21px;font-weight:800;fill:#203347}.year-calendar .year-caption{font-size:10px;font-weight:650;fill:#526579}.year-calendar .year-progress{fill:var(--accent)}@media print{.year-calendar{display:none!important}}[hidden]{display:none!important}.page-nav{display:flex;justify-content:space-between;gap:12px;margin:20px 0}.page-nav button{background:#245c8d;color:white;border:0;border-radius:8px;padding:12px 24px;font-weight:700}.page-nav button:disabled{opacity:.35}.anim{max-width:660px;margin:16px auto}.anim svg{max-height:340px}.nav{color:var(--muted);font-weight:650}@media print{section[hidden]{display:block!important}.page-nav{display:none}} 
+.video-link{display:flex;align-items:center;gap:22px;max-width:680px;margin:20px auto 4px;padding:17px 20px;border:1px solid #d5e0e9;border-radius:12px;background:#f8fafc;color:var(--ink);text-decoration:none}.video-link:hover{background:#edf4fa;border-color:#94afc6}.video-link:focus-visible{outline:3px solid #e6a438;outline-offset:3px}.video-link svg{width:136px;flex-shrink:0;height:auto}.video-link strong{display:block;color:var(--blue);font-size:18px;margin-bottom:4px}.video-link .video-meta{display:block;color:var(--muted);font-size:14px}.video-link .video-open{display:inline-block;margin-top:8px;color:var(--blue);font-size:14px;font-weight:700}@media(max-width:520px){.video-link{gap:12px;padding:12px}.video-link svg{width:90px}.video-link strong{font-size:16px}}@media print{.video-link{break-inside:avoid}}
+
+/* Schreibwerkzeuge: zurückhaltende, einklappbare Leiste */
+.inkbar{position:sticky;top:0;z-index:20;margin:0 0 12px;background:#fff;border:1px solid #dce5ed;border-radius:10px;padding:8px 10px;box-shadow:0 2px 6px #20334708}.inkbar-top,.ink-tools,.ink-opts,.ink-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.inkbar-top{justify-content:space-between}.inkbar-top>div{display:flex;gap:7px;flex-wrap:wrap}.inkbar button{background:#fff;border:1px solid #d4dfe8;border-radius:7px;padding:6px 10px;font-size:13px;font-weight:650;color:#314658}.inkbar button.active{background:#e5eff8;border-color:#789fbd;color:#245c8d}.inkbar button:disabled{opacity:.42;cursor:default}.ink-tools{padding-top:8px}.ink-opts,.ink-actions{padding-top:7px;font-size:12px;color:#526579}.ink-opts label{display:inline-flex;align-items:center;gap:4px}.ink-opts input[type=number]{width:60px}.ink-opts input[type=range]{width:85px}.ink-opts input[type=color]{height:28px;width:32px;padding:1px;background:white;border:1px solid #d4dfe8;border-radius:5px}.ink-opts input,.ink-opts select{font:inherit}.inkbar #inkstatus{font-size:12px;color:#526579}.inklayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;display:block}.inklive{z-index:4}.inklive.enabled{pointer-events:auto;touch-action:none;cursor:crosshair}.inklive.touch-scroll{touch-action:pan-y}.ink-notes{height:92px;margin-top:12px;border-top:1px solid #e8eef3;padding-top:8px;color:#7a8896;font-size:12px}.panel{position:relative;isolation:isolate}.ink-laser{position:fixed;pointer-events:none;z-index:100;display:none;width:9px;height:9px;border-radius:50%;background:#ff293b;box-shadow:0 0 5px #ff293b;transform:translate(-50%,-50%)}#inktextdialog{max-width:min(440px,90vw);border:1px solid #d4dfe8;border-radius:12px;padding:20px}#inktextdialog textarea{width:100%;min-height:90px;font:inherit;margin:10px 0}#inktextdialog::backdrop{background:#24334266}.print-only,#printbook{display:none}.ink-print-mark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}.print-question{break-inside:avoid;margin:0 0 15px;font-size:11pt}.print-question h3{font-size:11pt;margin:0 0 5px}.print-question p{margin:2px 0}.print-page-title{font-size:15pt;margin:0 0 10px}.print-page .panel{margin:0;box-shadow:none}.print-page .anim .stage{min-height:77px}.print-page .transfer{opacity:1}.print-page .year-calendar,.print-page .coin{display:none!important}.print-page .ink-notes{height:92px}.print-question .selected{font-weight:bold}.print-question .solution{font-size:10pt;color:#40566c}.print-url{font-size:12px;overflow-wrap:anywhere}.print-page .print-hide{visibility:hidden!important}.print-page .print-static-note{font-size:13px}.print-page .video-link{color:inherit}.print-page .video-open{color:inherit}
+@page{size:A4 portrait;margin:12mm}
+@media print{html,body{background:white!important;margin:0!important;padding:0!important}body>main,.ink-laser,#inktextdialog{display:none!important}#printbook{display:block!important;font:12pt/1.35 system-ui,Arial,sans-serif;color:#203347;print-color-adjust:exact;-webkit-print-color-adjust:exact}.print-page{break-after:page;page-break-after:always;break-inside:avoid}.print-page:last-child{break-after:auto;page-break-after:auto}.print-page .panel{display:block!important;box-shadow:none!important;break-inside:avoid}.print-page .anim{max-width:660px}.print-page .anim svg{max-height:340px}.print-page .terms{grid-template-columns:repeat(3,1fr)}.print-page button,.print-page .controls{display:revert!important;visibility:hidden!important}.print-page .inklayer{display:none!important}.print-page .print-only{display:block!important}.print-quiz h2{font-size:16pt}.print-quiz .print-question{break-inside:avoid}.print-page .ink-print-mark{display:block!important}.print-page .award svg{animation:none!important}}
+</style></head><body><main><div class="inkbar" id="inkbar"><div class="inkbar-top"><div><button id="inktoggle" aria-expanded="false" aria-controls="inkpanel" type="button">✎ Schreibwerkzeuge</button><button id="inkread" class="active" type="button" title="Interaktive Elemente bedienen und scrollen (H)">Lesen / Bedienen</button></div><div><button id="inkprint" type="button">Drucken / PDF</button></div><span id="inkstatus" role="status">Lesemodus</span></div><div id="inkpanel" hidden><div class="ink-tools" aria-label="Schreibwerkzeuge"><button type="button" data-ink="pen" title="Stift (S)">Stift</button><button type="button" data-ink="marker" title="Marker (M)">Marker</button><button type="button" data-ink="eraser" title="Radierer (R)">Radierer</button><button type="button" data-ink="text" title="Text (X)">Text</button><button type="button" data-ink="lasso" title="Lasso (E)">Lasso</button><button type="button" data-ink="laser" title="Laser (L)">Laser</button><button type="button" data-ink="hand" title="Hand (H)">Hand</button></div><div class="ink-opts" id="inkstyle"><label>Farbe <input id="inkcolor" type="color" value="#161c26"></label><label>HEX <input id="inkhex" size="8" maxlength="7" value="#161c26"></label><label>Breite <input id="inkwidth" type="range" min="0.6" max="8" step="0.2" value="1.2"><span id="inkwidthval">1,2</span></label><label><input id="pressure" type="checkbox" checked> Druck</label><label><input id="straight" type="checkbox" checked> Gerade halten</label><label><input id="shapes" type="checkbox" checked> Formen halten</label></div><div class="ink-opts" id="inkeraser" hidden><label>Modus <select id="erasemode"><option value="partial">Teilradierer</option><option value="stroke">Ganze Striche</option></select></label><label>Größe <input id="inkerase" type="range" min="0.5" max="20" step="0.25" value="3"></label><label><input id="inkerasefine" type="number" min="0.5" max="60" step="0.25" value="3"> px</label><button id="inkfine">Fein</button></div><div class="ink-opts" id="inktextopts" hidden><label>Schriftgröße <input id="inktextsize" type="number" min="6" max="96" value="16"> px</label><label>Farbe <input id="inktextcolor" type="color" value="#161c26"></label><button id="inkedit">Text bearbeiten</button></div><div class="ink-opts" id="inklasso" hidden><span>Umkreisen · Ziehen · Ecken skalieren · Drehgriff drehen</span><button id="inkcopy">Kopieren</button><button id="inkpaste">Einfügen</button><button id="inkduplicate">Duplizieren</button><button id="inkdelete">Löschen</button></div><div class="ink-actions"><button id="inkundo" title="Strg+Z">↶ Rückgängig</button><button id="inkredo" title="Strg+Y">↷ Wiederholen</button><button id="inkclear">Seitennotizen löschen</button><label><input id="inktouch" type="checkbox"> Finger scrollen</label><span>S Stift · M Marker · R Radierer · X Text · E Lasso · L Laser · H Lesen · T Leiste</span></div></div></div>
+<header><div class="kicker">Mathematik · Klasse 7 · Zinsrechnung</div><h1>Der Geld-Check: Zinsen verstehen</h1><p class="sub">Vom Sparen und Geldleihen zur Zinsrechnung – passend zum Geld-Check von Checker Tobi.</p><nav class="nav" aria-label="Lernseiten"><span id="pagecount"></span></nav></header>
+<section class="panel" id="wissen"><div class="section-label">01 · Entdecken</div><h2>Was sind Zinsen?</h2><div class="intro"><p>Im Film möchte Tobi ein neues Fahrrad kaufen. Wer noch nicht genug Geld hat, kann dafür sparen oder sich unter bestimmten Voraussetzungen Geld leihen.</p><p><strong>Zinsen</strong> sind ein Geldbetrag, den man dafür erhält oder bezahlen muss, dass Geld für eine bestimmte Zeit überlassen wird.</p></div>
+<a class="video-link" href="https://www.youtube.com/watch?v=FEOAt1n8-TY" target="_blank" rel="noopener noreferrer" aria-label="Checker Tobi – Der Geld-Check auf YouTube in einem neuen Tab ansehen"><svg viewBox="0 0 160 123" aria-hidden="true"><path d="M80 17L65 3M80 17L96 3" fill="none" stroke="#63798b" stroke-width="3.5" stroke-linecap="round"/><rect x="5" y="17" width="150" height="91" rx="12" fill="#536b7d"/><rect x="13" y="25" width="117" height="75" rx="7" fill="#dceaf3"/><rect x="19" y="31" width="105" height="63" rx="4" fill="#eef5fa"/><circle cx="72" cy="62" r="21" fill="#245c8d"/><path d="M66 51L83 62L66 73Z" fill="white"/><circle cx="142" cy="43" r="5" fill="#d5e2ea"/><circle cx="142" cy="59" r="5" fill="#d5e2ea"/><path d="M137 79H147M137 85H147M137 91H147" stroke="#d5e2ea" stroke-width="2" stroke-linecap="round"/><path d="M27 108L22 118M133 108L138 118" stroke="#536b7d" stroke-width="6" stroke-linecap="round"/></svg><span><strong>Checker Tobi – Der Geld-Check</strong><span class="video-meta">Schau dir den Geld-Check an. Achte besonders darauf, welche Aufgaben eine Bank hat und was Zinsen sind.</span><span class="video-open">Video auf YouTube ansehen ↗</span><span class="video-meta">ca. 24 Minuten · öffnet sich in einem neuen Tab</span></span></a>
+<div class="ink-notes">Platz für eigene Notizen</div></section><section class="panel" id="sparseite"><div class="section-label">02 · Sparzinsen</div><article class="anim save" id="save"><div class="anim-head"><h3>Sparzinsen</h3><span class="note">Geld anlegen und Zinsen erhalten</span></div>
+<svg viewBox="0 0 360 218" role="img" aria-label="Sparer legt 100 Euro bei der Bank an und erhält 3 Euro Zinsen"><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#287451"/></marker><marker id="sb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526579"/></marker></defs>
+<g stroke="#527464" stroke-width="1.5"><circle cx="53" cy="47" r="13" fill="#efc7a4"/><path d="M29 102V78Q29 64 53 64Q77 64 77 78V102Z" fill="#a7cbb7"/><path d="M44 76V102M62 76V102" fill="none"/></g><g stroke="#536b7d" stroke-width="1.5"><path d="M251 46L300 18L349 46Z" fill="#bfd1df"/><rect x="254" y="47" width="92" height="8" fill="#dbe6ee"/><path d="M262 56V95M281 56V95M300 56V95M319 56V95M338 56V95" stroke-width="8" stroke="#a8becf"/><rect x="251" y="96" width="98" height="9" fill="#bfd1df"/></g><g text-anchor="middle" font-size="12" font-weight="700" fill="#314658"><text x="53" y="121">Sparer</text><text x="300" y="121">Bank</text></g>
+<g class="transfer" data-flow="1"><path d="M91 48H242" stroke="#526579" stroke-width="2.3" marker-end="url(#sb)"/><text x="166" y="36" font-size="13" font-weight="700" text-anchor="middle" fill="#314658">100 € Kapital</text></g><g class="transfer" data-flow="2"><path d="M244 94H92" stroke="#287451" stroke-width="2.3" marker-end="url(#sa)"/><text x="167" y="82" font-size="13" font-weight="700" text-anchor="middle" fill="#287451">3 € Zinsen</text></g><g class="coin"><circle r="10" fill="#f5d477" stroke="#ad8030"/><text y="4" font-size="12" text-anchor="middle" font-weight="bold" fill="#78551b">€</text></g><rect x="17" y="141" width="326" height="58" rx="8" fill="#fff" stroke="#cbded0"/><text x="180" y="162" text-anchor="middle" fill="#526579" font-size="12">Kontostand auf dem Sparkonto</text><text class="balance" x="180" y="184" text-anchor="middle">0 €</text><g class="year-calendar" text-anchor="middle" aria-hidden="true"><rect x="113" y="12" width="134" height="115" rx="9" fill="white" stroke="var(--accent)" stroke-width="1.5"/><path d="M113 36V21Q113 12 122 12H238Q247 12 247 21V36Z" fill="var(--accent)"/><path d="M139 8V19M221 8V19" stroke="#526579" stroke-width="4" stroke-linecap="round"/><text x="180" y="28" fill="white" font-size="11" font-weight="700">Ein Jahr vergeht</text><text class="month" x="180" y="53">Beginn</text><text class="year-number" x="180" y="78">0 / 12</text><text class="year-caption" x="180" y="93">Monate vergangen</text><rect x="125" y="104" width="110" height="7" rx="3.5" fill="#e6edf3"/><rect class="year-progress" x="125" y="104" width="0" height="7" rx="3.5"/></g></svg>
+<div class="desc"><button class="play" type="button">▶ Animation abspielen</button><span class="step-count">Bereit</span><div class="stage" aria-live="polite">Drücke auf den Knopf und beobachte, was mit dem Geld passiert.</div><p class="permanent"><strong>Merke:</strong> Bei einem verzinsten Sparkonto zahlt die Bank dem Sparer Zinsen. Das Guthaben wächst.</p></div></article><div class="ink-notes">Platz für eigene Notizen</div></section><section class="panel" id="kreditseite"><div class="section-label">03 · Kreditzinsen</div><article class="anim loan" id="loan"><div class="anim-head"><h3>Kreditzinsen</h3><span class="note">Geld leihen und Zinsen bezahlen</span></div>
+<svg viewBox="0 0 360 218" role="img" aria-label="Bank verleiht 100 Euro und erhält 105 Euro zurück"><defs><marker id="la" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a85c20"/></marker><marker id="lb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526579"/></marker></defs><g stroke="#536b7d" stroke-width="1.5"><path d="M11 46L60 18L109 46Z" fill="#bfd1df"/><rect x="14" y="47" width="92" height="8" fill="#dbe6ee"/><path d="M22 56V95M41 56V95M60 56V95M79 56V95M98 56V95" stroke-width="8" stroke="#a8becf"/><rect x="11" y="96" width="98" height="9" fill="#bfd1df"/></g><g stroke="#a57850" stroke-width="1.5"><circle cx="302" cy="47" r="13" fill="#efc7a4"/><path d="M278 102V78Q278 64 302 64Q326 64 326 78V102Z" fill="#e6b989"/><path d="M293 76V102M311 76V102" fill="none"/></g><g text-anchor="middle" font-size="12" font-weight="700" fill="#314658"><text x="60" y="121">Bank</text><text x="302" y="121">Kreditnehmer</text></g><g class="transfer" data-flow="1"><path d="M119 48H269" stroke="#526579" stroke-width="2.3" marker-end="url(#lb)"/><text x="194" y="36" font-size="13" font-weight="700" text-anchor="middle" fill="#314658">100 € Kredit</text></g><g class="transfer" data-flow="2"><path d="M269 94H119" stroke="#a85c20" stroke-width="2.3" marker-end="url(#la)"/><text x="194" y="82" font-size="12" font-weight="700" text-anchor="middle" fill="#a85c20">100 € + 5 € Zinsen</text></g><g class="coin"><circle r="10" fill="#f5d477" stroke="#ad8030"/><text y="4" font-size="12" text-anchor="middle" font-weight="bold" fill="#78551b">€</text></g><rect x="17" y="141" width="326" height="58" rx="8" fill="#fff" stroke="#e9d8c6"/><text x="180" y="162" text-anchor="middle" fill="#526579" font-size="12">Schulden bei der Bank</text><text class="balance" x="180" y="184" text-anchor="middle">0 €</text><g class="year-calendar" text-anchor="middle" aria-hidden="true"><rect x="113" y="12" width="134" height="115" rx="9" fill="white" stroke="var(--accent)" stroke-width="1.5"/><path d="M113 36V21Q113 12 122 12H238Q247 12 247 21V36Z" fill="var(--accent)"/><path d="M139 8V19M221 8V19" stroke="#526579" stroke-width="4" stroke-linecap="round"/><text x="180" y="28" fill="white" font-size="11" font-weight="700">Ein Jahr vergeht</text><text class="month" x="180" y="53">Beginn</text><text class="year-number" x="180" y="78">0 / 12</text><text class="year-caption" x="180" y="93">Monate vergangen</text><rect x="125" y="104" width="110" height="7" rx="3.5" fill="#e6edf3"/><rect class="year-progress" x="125" y="104" width="0" height="7" rx="3.5"/></g></svg><div class="desc"><button class="play" type="button">▶ Animation abspielen</button><span class="step-count">Bereit</span><div class="stage" aria-live="polite">Drücke auf den Knopf und beobachte, was mit dem Geld passiert.</div><p class="permanent"><strong>Merke:</strong> Der Kreditnehmer muss das geliehene Geld zurückzahlen und in der Regel zusätzlich Kreditzinsen bezahlen.</p></div></article><div class="bank-info"><h3>Wie verdient eine Bank Geld?</h3><p>Eine Bank kann unter anderem Geld verdienen, indem sie Kredite vergibt. Sie nimmt dabei häufig höhere Kreditzinsen ein, als sie ihren Sparern an Sparzinsen bezahlt. Aus solchen Einnahmen muss sie auch ihre Kosten decken.</p><p class="note">Im Film ist von monatlichen Zinsen die Rede. In Wirklichkeit hängt es vom Vertrag ab, wann Zinsen gutgeschrieben werden. Wir betrachten zunächst immer ein ganzes Jahr. Nicht jedes Konto wird verzinst.</p></div><div class="ink-notes">Platz für eigene Notizen</div></section>
+<section class="panel" id="begriffe"><div class="section-label">04 · Verstehen</div><h2>Die drei Fachbegriffe der Zinsrechnung</h2><p>Lisa legt 100 € für ein Jahr auf einem Sparkonto an. Der jährliche Zinssatz beträgt 3 %. Nach einem Jahr erhält sie 3 € Zinsen.</p><div class="terms"><div class="term"><b>K</b><strong>Kapital</strong><p>Der Geldbetrag, der angelegt oder geliehen wird.</p><p class="example">K = 100 €</p></div><div class="term"><b>p %</b><strong>Zinssatz</strong><p>Der Prozentsatz, mit dem das Kapital verzinst wird.</p><p class="example">p % = 3 %</p></div><div class="term"><b>Z</b><strong>Zinsen</strong><p>Der zusätzliche Geldbetrag, den man erhält oder bezahlt.</p><p class="example">Z = 3 €</p></div></div><div class="calc"><h3>Ein erster Rechenweg für ein Jahr</h3><p>3 % bedeutet: Für je 100 € Kapital erhält Lisa 3 € Zinsen. Legt sie 200 € an, erhält sie bei gleichem Zinssatz 6 €.</p><div class="calc-line"><span>Z = K · p %</span><span>oder</span><span>Z = <span class="frac"><span>K · p</span><span>100</span></span></span><span>= <span class="frac"><span>200 € · 3</span><span>100</span></span> = 6 €</span></div><p class="note" style="margin:10px 0 0">Hier bezeichnet p die Prozentzahl (z. B. 3). Wir rechnen ohne Gebühren, Steuern und unterjährige Ein- oder Auszahlungen.</p></div><div class="ink-notes">Platz für eigene Notizen</div></section>
+<section class="panel" id="markt"><div class="section-label">05 · Angebot und Nachfrage</div><h2>Wer bietet an? Wer fragt nach?</h2><p><strong>Angebot:</strong> Waren oder Dienstleistungen, die Verkäufer zu einem bestimmten Preis verkaufen möchten.</p><p><strong>Nachfrage:</strong> Waren oder Dienstleistungen, die Käufer zu einem bestimmten Preis kaufen möchten.</p><div class="intro"><h3>Beispiel aus dem Geld-Check</h3><p>Ein Verkäufer bietet eine Flasche Limonade an. Drei durstige Wanderer möchten sie kaufen. Die Nachfrage ist groß, das Angebot klein. Der Preis kann steigen.</p><p>Bei drei Verkäufern und nur einem Käufer kann der Preis dagegen sinken.</p></div><div class="ink-notes">Platz für eigene Notizen</div></section><section class="panel" id="zinsmarkt"><div class="section-label">06 · Anwenden</div><h2>Angebot und Nachfrage bei Zinsen</h2><p>Auch beim Verleihen von Geld gibt es Angebot und Nachfrage. Der Zinssatz ist gewissermaßen der Preis für das zeitweise Überlassen von Geld.</p><div class="intro"><h3>Beispiel 1: Kredit</h3><p>Eine Bank bietet einen Kredit über 1.000 € zu 5 % Jahreszins an. Ein Handwerker möchte das Geld leihen.</p><p><strong>Anbieter des Kredits:</strong> Bank<br><strong>Nachfrager:</strong> Handwerker<br><strong>Kreditzinsen:</strong> 50 € für ein Jahr (ohne zwischenzeitliche Tilgung).</p></div><div class="bank-info"><h3>Beispiel 2: Sparen</h3><p>Lisa möchte 1.000 € anlegen. Eine Bank bietet ihr ein Sparkonto mit 3 % Jahreszins an.</p><p><strong>Anbieter des Sparkontos:</strong> Bank<br><strong>Nachfragerin des Sparkontos:</strong> Lisa<br><strong>Sparzinsen:</strong> 30 € für ein Jahr.</p><p>Betrachtet man dagegen das bereitgestellte Geld, bietet Lisa ihr Sparguthaben an und die Bank nimmt es entgegen.</p></div><p style="margin-top:16px">Wenn viele Menschen Kredite nachfragen und das Angebot gleich bleibt, können Kreditzinsen steigen. Konkurrieren viele Banken um wenige Kreditnehmer, können sie sinken. Auch andere Faktoren beeinflussen die Zinssätze.</p><div class="ink-notes">Platz für eigene Notizen</div></section><section class="panel" id="quiz"><div class="section-label">07 · Wissen überprüfen</div><div class="quiz-top"><h2>Das Geld- und Zinsen-Quiz</h2><div class="stats"><span class="stat" id="count"></span><span class="stat" id="points"></span></div></div><p class="sub">Wähle jeweils eine Antwort aus. Du erhältst sofort eine Erklärung. Sammle kleine Pokale für richtige Antworten!</p><div class="trophies" id="trophies" aria-label="Deine Pokale"></div><div class="progress" role="progressbar" aria-label="Quizfortschritt" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div id="bar"></div></div><div id="game"><div class="category" id="category"></div><div class="question" id="question" tabindex="-1"></div><div class="options" id="options"></div><div class="feedback" id="feedback" aria-live="polite">Wähle die Antwort aus, die du für richtig hältst.</div><div class="controls"><button class="secondary" id="reset">Neu starten</button><button class="primary" id="next" disabled>Weiter →</button></div></div><div id="result" class="result" hidden><h3 id="resultTitle"></h3><div class="score" id="finalScore"></div><p id="resultText"></p><button class="primary" id="again">Quiz erneut spielen</button><div class="review" id="review"></div></div><div class="ink-notes">Platz für eigene Notizen</div></section>
+<div class="page-nav"><button id="prevPage">← Zurück</button><button id="nextPage">Weiter →</button></div><p class="footer">Lernmaterial · Zinsrechnung · Bezug: Checker Tobi, Der Geld-Check (BR, 2013)</p></main><div id="printbook" aria-hidden="true"></div><div class="ink-laser" id="inklaser"></div><dialog id="inktextdialog"><form method="dialog" id="inktextform"><h3>Text einfügen / bearbeiten</h3><textarea id="inktextvalue" aria-label="Text" required></textarea><div class="controls"><button type="button" class="secondary" id="inktextcancel">Abbrechen</button><button class="primary" type="submit">Übernehmen</button></div></form></dialog>
+<script>
+const animations={save:[['1. Geld anlegen','Lisa zahlt 100 € auf ihr verzinstes Sparkonto ein. Die 100 € sind ihr Kapital.','100 €',1],['2. Ein Jahr vergeht','Der vereinbarte jährliche Zinssatz beträgt 3 %. Für 100 € erhält Lisa deshalb 3 € Zinsen.','100 €',0],['3. Zinsen erhalten','Die Bank schreibt Lisa 3 € Sparzinsen gut. Das Geld bleibt auf ihrem Konto.','103 €',2]],loan:[['1. Geld leihen','Ein Kunde leiht sich 100 € von der Bank. Er hat nun 100 € Schulden.','100 €',1],['2. Ein Jahr vergeht','Der jährliche Kreditzinssatz beträgt 5 %. In diesem vereinfachten Beispiel werden am Jahresende 5 € Zinsen fällig.','105 € (mit Zinsen)',0],['3. Geld zurückzahlen','Der Kunde zahlt 100 € Kredit und 5 € Kreditzinsen zurück, also insgesamt 105 €. Damit ist der Kredit vollständig zurückgezahlt.','0 €',2]]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const months=['Beginn','Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+for(const [id,steps] of Object.entries(animations)){
+ const el=document.getElementById(id),btn=el.querySelector('.play'),stage=el.querySelector('.stage'),coin=el.querySelector('.coin'),balance=el.querySelector('.balance'),counter=el.querySelector('.step-count'),calendar=el.querySelector('.year-calendar');
+ const updateCalendar=m=>{calendar.querySelector('.month').textContent=months[m];calendar.querySelector('.year-number').textContent=m+' / 12';calendar.querySelector('.year-progress').setAttribute('width',110*m/12);};
+ btn.addEventListener('click',async()=>{
+  btn.disabled=true;btn.textContent='Animation läuft …';el.querySelectorAll('.transfer').forEach(x=>x.classList.remove('show'));calendar.classList.remove('show');updateCalendar(0);balance.textContent='0 €';
+  for(let i=0;i<steps.length;i++){
+   const [head,body,amount,flow]=steps[i];counter.textContent=`Schritt ${i+1} von 3`;stage.innerHTML=`<strong>${head}</strong><br>${body}`;
+   if(i===1){
+    el.querySelector('[data-flow="1"]').classList.remove('show');calendar.classList.add('show');updateCalendar(0);await wait(400);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){updateCalendar(12);}else{for(let m=1;m<=12;m++){await wait(250);updateCalendar(m);}}
+    balance.textContent=amount;calendar.querySelector('.month').textContent='1 Jahr vergangen';await wait(1300);continue;
+   }
+   if(i===2){calendar.classList.remove('show');el.querySelector('[data-flow="1"]').classList.add('show');}
+   if(flow){el.querySelector(`[data-flow="${flow}"]`).classList.add('show');let start=id==='save'?91:119,end=id==='save'?242:269;if(flow===2)[start,end]=[end,start];const y=flow===1?48:94;coin.setAttribute('transform',`translate(${start} ${y})`);coin.classList.add('show');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){await new Promise(resolve=>{let t0;function frame(t){if(t0===undefined)t0=t;let f=Math.min((t-t0)/1250,1);coin.setAttribute('transform',`translate(${start+(end-start)*f} ${y})`);if(f<1)requestAnimationFrame(frame);else resolve()}requestAnimationFrame(frame)});}coin.classList.remove('show');}
+   balance.textContent=amount;await wait(2200);
+  }
+  btn.disabled=false;btn.textContent='↻ Noch einmal abspielen';counter.textContent='Abgeschlossen';
+ });
+}
+const Q=[
+['Geld im Alltag','Warum ist Geld als Tauschmittel praktisch?',['Alle Waren haben dadurch den gleichen Preis.','Man kann Waren kaufen, ohne einen passenden direkten Tauschpartner zu finden.','Man benötigt keine Vereinbarung über den Preis mehr.','Man kann Waren grundsätzlich ohne Gegenleistung erhalten.'],1,'Geld vereinfacht den Handel: Man kann etwas verkaufen und mit dem erhaltenen Geld später andere Waren kaufen.','7:43–9:26'],
+['Geld im Alltag','Tobi möchte ein Fahrrad kaufen, kann es sich aber noch nicht leisten. Was bedeutet Sparen?',['Geld für den späteren Kauf zurücklegen.','Das Fahrrad auf Kredit kaufen.','Den Kaufpreis in Raten bezahlen.','Den Preis des Fahrrads mit dem Händler aushandeln.'],0,'Beim Sparen legt man Geld zurück, statt es sofort auszugeben.','0:26–0:50; 1:19–1:35'],
+['Geld im Alltag','Viele Händler bieten ähnliche Waren an. Nur wenige Käufer sind interessiert. Wie können sich die Preise entwickeln?',['Sie steigen, weil mehr Waren angeboten werden.','Sie bleiben zwangsläufig unverändert.','Sie sinken möglicherweise, weil die Händler miteinander konkurrieren.','Sie steigen, weil die Nachfrage zunimmt.'],2,'Bei einem großen Angebot und geringer Nachfrage können Verkäufer die Preise senken, um Käufer zu gewinnen.','4:36–6:26'],
+['Die Bank','Welche beiden Aufgaben einer Bank werden im Film besonders hervorgehoben?',['Geldscheine gestalten und Münzen prägen.','Preise festlegen und Waren verkaufen.','Steuern einziehen und öffentliche Straßen bauen.','Geld der Kunden verwalten und Kredite vergeben.'],3,'Banken verwalten Guthaben und vergeben unter anderem Kredite.','10:50–11:46'],
+['Die Bank','Was zeigt ein Bankkonto?',['Den Bargeldbestand aller Kunden einer Bank.','Das eigene Guthaben und die eigenen Geldbewegungen.','Die Höhe der Zinsen für alle Kunden gemeinsam.','Ausschließlich die Höhe der eigenen Schulden.'],1,'Auf einem Konto werden beispielsweise Einzahlungen, Auszahlungen und Überweisungen erfasst.','10:50–11:12'],
+['Die Bank','Ein Handwerker benötigt eine Maschine, hat aber noch nicht genug Geld. Warum kann ein Kredit sinnvoll sein?',['Er kann die Maschine bereits kaufen und den Kredit später zurückzahlen.','Die Maschine wird durch den Kredit automatisch billiger.','Er erhält zusätzlich Sparzinsen auf den geliehenen Betrag.','Die Bank übernimmt dauerhaft die Kosten der Maschine.'],0,'Ein Kredit ermöglicht eine Anschaffung, bevor genug eigenes Geld vorhanden ist. Die Rückzahlung und die Kosten müssen aber eingeplant werden.','11:20–11:46'],
+['Sparzinsen und Kreditzinsen','Was sind Sparzinsen?',['Die ursprüngliche Einzahlung auf ein Sparkonto.','Der gesamte Kontostand am Jahresende.','Der zusätzliche Geldbetrag, den die Bank für verzinstes Sparguthaben zahlt.','Eine Gebühr, die beim Sparen an die Bank gezahlt wird.'],2,'Sparzinsen sind eine Einnahme für den Sparer. Sie erhöhen das Guthaben.','11:04–11:20'],
+['Sparzinsen und Kreditzinsen','Was sind Kreditzinsen?',['Der Betrag, den der Kunde ursprünglich geliehen hat.','Die gesamte Rückzahlung einschließlich des geliehenen Geldes.','Der Teil der Rückzahlung, durch den nur das geliehene Kapital zurückgegeben wird.','Die zusätzlichen Kosten, die der Kunde für das geliehene Geld bezahlt.'],3,'Kreditzinsen kommen zur Rückzahlung des geliehenen Kapitals hinzu.','11:20–11:46'],
+['Sparzinsen und Kreditzinsen','Wer zahlt bei einem verzinsten Sparkonto die Zinsen an wen?',['Der Sparer zahlt an die Bank.','Die Bank zahlt an den Sparer.','Der Kreditnehmer zahlt direkt an den Sparer.','Der Sparer zahlt sie an den Kreditnehmer.'],1,'Die Bank schreibt dem Sparer die vereinbarten Zinsen gut.','11:04–11:20'],
+['Sparzinsen und Kreditzinsen','Wer zahlt bei einem gewöhnlichen Bankkredit die Zinsen an wen?',['Der Kreditnehmer zahlt an die Bank.','Die Bank zahlt an den Kreditnehmer.','Die Bank zahlt an einen anderen Kreditnehmer.','Ein Sparer zahlt die Zinsen des Kreditnehmers.'],0,'Für das geliehene Geld bezahlt der Kreditnehmer Kreditzinsen an die Bank.','11:20–11:46'],
+['Sparzinsen und Kreditzinsen','Eine Bank zahlt 2 % Sparzinsen und verlangt 6 % Kreditzinsen. Warum kann das für sie wirtschaftlich sinnvoll sein?',['Die Bank muss so keine Kredite mehr zurückfordern.','Der Sparer erhält dadurch automatisch 6 % Zinsen.','Die Bank kann aus der Differenz zwischen Zinseinnahmen und Zinsausgaben Erträge erzielen.','Die Bank muss dadurch keinerlei weitere Kosten tragen.'],2,'Ein Teil der Einnahmen kann aus dem Zinsgeschäft stammen. Davon müssen unter anderem Betriebskosten und Risiken gedeckt werden.','Vertiefung zu 11:20–11:46'],
+['Fachbegriffe','Mia legt 400 € zu 3 % für ein Jahr an und erhält 12 €. Welcher Betrag ist das Kapital?',['3 €','12 €','412 €','400 €'],3,'Das Kapital K ist der ursprünglich angelegte Betrag: 400 €.','Transfer'],
+['Fachbegriffe','Paul legt 500 € zu 2 % für ein Jahr an und erhält 10 € Zinsen. Was ist der Zinssatz?',['10 €','2 %','500 €','510 €'],1,'Der Zinssatz gibt an, mit welchem Prozentsatz das Kapital verzinst wird: 2 %.','Transfer'],
+['Fachbegriffe','Emma legt 300 € zu 4 % für ein Jahr an. Danach hat sie 312 €. Wie hoch sind die Zinsen?',['12 €','4 €','300 €','312 €'],0,'Die Zinsen sind die Differenz zwischen dem neuen Guthaben und dem ursprünglichen Kapital: 312 € − 300 € = 12 €.','Transfer'],
+['Fachbegriffe','Ein Kunde leiht sich 800 € zu 5 % für ein Jahr. Welche Zuordnung ist richtig?',['Kapital: 5 €; Zinssatz: 800 %.','Kapital: 840 €; Zinssatz: 5 %.','Kapital: 800 €; Zinssatz: 5 %.','Kapital: 40 €; Zinssatz: 5 %.'],2,'Auch beim Kredit ist das Kapital der ursprüngliche Betrag. Hier beträgt es 800 €, der Zinssatz 5 %.','Transfer'],
+['Erste Rechnungen','100 € werden für ein Jahr zu 4 % angelegt. Wie hoch sind die Sparzinsen?',['104 €','40 €','0,40 €','4 €'],3,'4 % von 100 € sind 4 €. Das Guthaben beträgt anschließend 104 €.','Transfer'],
+['Erste Rechnungen','200 € werden für ein Jahr zu 3 % angelegt. Wie hoch sind die Zinsen?',['3 €','6 €','60 €','206 €'],1,'Für je 100 € gibt es 3 €. Bei 200 € sind es zweimal 3 €, also 6 €.','Transfer'],
+['Erste Rechnungen','Ein Kunde leiht sich 500 € zu 4 % für ein Jahr. Er zahlt alles am Jahresende zurück. Wie viel muss er insgesamt bezahlen?',['520 €','504 €','500 €','20 €'],0,'4 % von 500 € sind 20 €. Zusammen mit den 500 € Kapital ergibt sich eine Rückzahlung von 520 €.','Transfer'],
+['Erste Rechnungen','Zwei Sparer erhalten jeweils 2 % Zinsen. A legt 200 € an, B legt 400 € an. Was gilt nach einem Jahr?',['Beide erhalten gleich hohe Zinsen.','A erhält doppelt so viele Zinsen wie B.','B erhält doppelt so viele Zinsen wie A.','B erhält genau 2 € mehr als A.'],2,'A erhält 4 €, B erhält 8 €. Bei gleichem Zinssatz führt doppelt so viel Kapital zu doppelt so hohen Zinsen.','Transfer'],
+['Erste Rechnungen','Tobi hat 200 € gespart. Bank A bietet 2 %, Bank B 4 % Sparzinsen pro Jahr. Was gilt bei ansonsten gleichen Bedingungen?',['Bei beiden Banken erhält Tobi 4 € Zinsen.','Bei Bank A erhält Tobi 8 € und bei Bank B 4 €.','Bei Bank B erhält Tobi 2 € mehr als bei Bank A.','Bei Bank B erhält Tobi 4 € mehr als bei Bank A.'],3,'Bank A: 4 € Sparzinsen. Bank B: 8 € Sparzinsen. Der Unterschied beträgt 4 €.','Transfer']
+];
+let index=0,score=0,answers=[];const $=id=>document.getElementById(id);const trophies=[['Bronze',5,'#b67b50'],['Silber',10,'#9aaab8'],['Gold',15,'#e1ae32'],['Meisterpokal',20,'#b67bce']];function cup(color){return `<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 10H7V17Q7 27 19 29M40 10H49V17Q49 27 37 29" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/><path d="M15 6H41V18Q41 32 28 34Q15 32 15 18Z" fill="${color}" stroke="#745c47" stroke-width="1"/><path d="M25 33H31V43H39V48H17V43H25Z" fill="${color}" stroke="#745c47" stroke-width="1"/><path d="M19 11V19Q19 25 23 27" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2.5" stroke-linecap="round"/><path d="M28 12L30 17L35 17L31 20L33 25L28 22L23 25L25 20L21 17L26 17Z" fill="#fff" opacity=".8"/></svg>`}function update(){ $('count').textContent=`Frage ${Math.min(index+1,Q.length)} / ${Q.length}`;$('points').textContent=`${score} / ${Q.length} Punkte`;$('bar').style.width=`${100*answers.length/Q.length}%`;document.querySelector('.progress').setAttribute('aria-valuenow',answers.length);$('trophies').innerHTML=trophies.map(([name,threshold,color])=>`<div class="award ${score>=threshold?'earned':''}" title="${name}: ab ${threshold} richtigen Antworten">${cup(color)}${name}<br>${threshold} Punkte</div>`).join('');}
+function render(){const [cat,q,opts]=Q[index];$('category').textContent=cat;$('question').textContent=q;$('options').replaceChildren();opts.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='option';const letter=document.createElement('span');letter.className='letter';letter.textContent='ABCD'[i];const label=document.createElement('span');label.textContent=v;b.append(letter,label);b.addEventListener('click',()=>choose(i));$('options').append(b)});$('feedback').className='feedback';$('feedback').textContent='Wähle die Antwort aus, die du für richtig hältst.';$('next').disabled=true;$('next').textContent=index===Q.length-1?'Auswertung anzeigen →':'Weiter →';update();window.inkPageChanged?.();}
+function choose(i){if(answers.length>index)return;const q=Q[index];const correct=i===q[3];answers.push(i);if(correct)score++;[...$('options').children].forEach((b,j)=>{b.disabled=true;if(j===q[3])b.classList.add('correct');else if(j===i)b.classList.add('wrong');});$('feedback').className='feedback '+(correct?'good':'bad');const headline=correct?'Richtig!':'Nicht ganz. Die richtige Antwort ist '+ 'ABCD'[q[3]]+'.';$('feedback').innerHTML=`<strong>${headline}</strong><br>${q[4]}<br><span class="note">${q[5]==='Transfer'?'Anwendung der Zinsrechnung':'Videobezug: '+q[5]}</span>`;$('next').disabled=false;update();$('next').focus({preventScroll:true});}
+function finish(){ $('game').hidden=true;$('result').hidden=false;$('finalScore').textContent=`${score} von ${Q.length}`;$('resultTitle').textContent=score===20?'Meisterleistung!':score>=15?'Sehr gut gemacht!':score>=10?'Gut gearbeitet!':score>=5?'Ein guter Anfang!':'Übung macht sicher!';$('resultText').textContent=score===20?'Du hast alle vier Pokale gesammelt.':`Du hast ${trophies.filter(t=>score>=t[1]).length} von 4 Pokalen gesammelt. Du kannst deine Antworten unten noch einmal ansehen.`;$('review').innerHTML='<h3>Deine Antworten im Überblick</h3>'+Q.map((q,i)=>`<details><summary>${answers[i]===q[3]?'✓':'✗'} ${i+1}. ${q[1]}</summary><p>Deine Antwort: ${q[2][answers[i]]}</p><p><strong>Richtige Antwort:</strong> ${q[2][q[3]]}</p><p>${q[4]}</p></details>`).join('');$('again').focus({preventScroll:true});update();window.inkPageChanged?.();}
+function restart(){index=0;score=0;answers=[];$('game').hidden=false;$('result').hidden=true;render();$('question').focus({preventScroll:true});} $('next').addEventListener('click',()=>{if(answers.length!==index+1)return;if(index===Q.length-1){finish();return}index++;render();$('question').focus({preventScroll:true});});$('reset').addEventListener('click',()=>{if(!answers.length||confirm('Möchtest du das Quiz wirklich von vorne beginnen?'))restart()});$('again').addEventListener('click',restart);render();
+
+const pages=[...document.querySelectorAll('main > section.panel')];let page=0;
+function showPage(n){page=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.hidden=i!==page);document.getElementById('pagecount').textContent='Lernseite '+(page+1)+' von '+pages.length;document.getElementById('prevPage').disabled=page===0;document.getElementById('nextPage').disabled=page===pages.length-1;window.scrollTo(0,0);window.inkPageChanged?.();}
+for(const [id,d] of [['prevPage',-1],['nextPage',1]])document.getElementById(id).addEventListener('click',()=>showPage(page+d));showPage(0);
+</script><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), notes={}, records={}, prefs={pen:{color:'#161c26',width:1.2},marker:{color:'#f7d51d',width:14}}, textFont='Arial, sans-serif';
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,p:(a.p??.5)+((b.p??.5)-(a.p??.5))*t}), clone=o=>JSON.parse(JSON.stringify(o));let uid=0;const newid=()=>Date.now().toString(36)+'-'+(++uid);
+let pageIndex='',view=null,canvas=null,ctx=null,marks=null,scale=1,selection=new Set(),gesture=null,tool='hand',eraserSize=3,frame=0,clipboard=null,resizeObserver=null,activePanel=null,textDraft=null;
+const current=()=>notes[pageIndex]||[];
+const say=t=>$('inkstatus').textContent=t;
+function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paintMarks();paintLive();});}
+        function rotatePoint(p, cx, cy, angle) {
+            const x=p.x-cx, y=p.y-cy, c=Math.cos(angle), d=Math.sin(angle);
+            return {...p,x:cx+c*x-d*y,y:cy+d*x+c*y};
+        }
+        function pointBounds(pts) {
+            return {x:Math.min(...pts.map(p=>p.x)),y:Math.min(...pts.map(p=>p.y)),r:Math.max(...pts.map(p=>p.x)),b:Math.max(...pts.map(p=>p.y))};
+        }
+        function textLocalBounds(s) {
+            ctx.save();
+            ctx.font = `${s.width}px ${textFont}`;
+            const lines = s.text.split('\n');
+            let w = 0;
+            for (const line of lines) w = Math.max(w, ctx.measureText(line).width);
+            ctx.restore();
+            return {x:s.x, y:s.y, r:s.x+Math.max(w,s.width*.3), b:s.y+s.width*(1.25*(lines.length-1)+1.25)};
+        }
+        function boxCorners(b) {
+            return [{x:b.x,y:b.y},{x:b.r,y:b.y},{x:b.r,y:b.b},{x:b.x,y:b.b}];
+        }
+        function textCorners(s) {
+            return boxCorners(textLocalBounds(s)).map(p=>rotatePoint(p,s.x,s.y,s.angle||0));
+        }
+        function textBounds(s) { return pointBounds(textCorners(s)); }
+        function textContains(s,p,pad=0) {
+            return insideBox(rotatePoint(p,s.x,s.y,-(s.angle||0)),textLocalBounds(s),pad);
+        }
+        function moveObject(s, dx, dy) {
+            return s.kind === 'text' ? {...s,x:s.x+dx,y:s.y+dy} : {...s,pts:s.pts.map(p=>({...p,x:p.x+dx,y:p.y+dy}))};
+        }
+        function textAt(p) {
+            return [...current()].reverse().find(s=>s.kind==='text' && textContains(s,p,3/scale));
+        }
+        function selectedText() {
+            return selection.size===1 ? current().find(s=>s.kind==='text' && selection.has(s.id)) : null;
+        }
+        function bounds(s) {
+            if (s.kind === 'text') return textBounds(s);
+            let x = Infinity, y = Infinity, r = -Infinity, b = -Infinity;
+            for (const p of s.pts) {
+                x = Math.min(x, p.x);
+                y = Math.min(y, p.y);
+                r = Math.max(r, p.x);
+                b = Math.max(b, p.y);
+            }
+            let d = s.width / 2 * (s.pressure ? 1.24 : 1);
+            return { x: x - d, y: y - d, r: r + d, b: b + d };
+        }
+        function selectedBounds() {
+            let box = null;
+            for (const s of current())
+                if (selection.has(s.id)) {
+                    const q = bounds(s);
+                    box = box ? { x: Math.min(box.x, q.x), y: Math.min(box.y, q.y), r: Math.max(box.r, q.r), b: Math.max(box.b, q.b) } : q;
+                }
+            return box;
+        }
+        // Auswahlrahmen mit konstanter Bildschirmgröße der Griffe, unabhängig vom Zoom.
+        function lassoFrame(b) {
+            if (!b) return null;
+            const pad = 5 / scale, min = 32 / scale;
+            const w = Math.max(b.r - b.x + 2 * pad, min);
+            const h = Math.max(b.b - b.y + 2 * pad, min);
+            const cx = (b.x + b.r) / 2, cy = (b.y + b.b) / 2;
+            return { x: cx - w/2, y: cy - h/2, r: cx + w/2, b: cy + h/2 };
+        }
+        function lassoCorners(b) {
+            const f = lassoFrame(b);
+            return f ? [
+                { x: f.x, y: f.y, ax: b.r, ay: b.b, cursor: 'nwse-resize' },
+                { x: f.r, y: f.y, ax: b.x, ay: b.b, cursor: 'nesw-resize' },
+                { x: f.r, y: f.b, ax: b.x, ay: b.y, cursor: 'nwse-resize' },
+                { x: f.x, y: f.b, ax: b.r, ay: b.y, cursor: 'nesw-resize' }
+            ] : [];
+        }
+        function rotationHandle(b) {
+            const f=lassoFrame(b);
+            if (!f) return null;
+            // Oben, sofern Platz vorhanden ist; sonst am unteren Rand des Rahmens.
+            const above=f.y>=32/scale || (view && f.b+32/scale>view.height);
+            const edge=above?f.y:f.b;
+            const y=edge+(above?-23:23)/scale;
+            return {x:clamp((f.x+f.r)/2,10/scale,Math.max(10/scale,view.width-10/scale)),y:clamp(y,10/scale,Math.max(10/scale,view.height-10/scale)),edge,cursor:'grab',rotate:true};
+        }
+        function lassoHandle(p, b) {
+            const h=rotationHandle(b);
+            if (h && dist(p,h)<=11/scale) return h;
+            return lassoCorners(b).find(h => Math.abs(p.x-h.x) <= 10/scale && Math.abs(p.y-h.y) <= 10/scale);
+        }
+        function rotateSelectionStroke(s,g) {
+            if(s.kind==='text') {
+                const p=rotatePoint(s,g.cx,g.cy,g.angle);
+                return {...s,x:p.x,y:p.y,angle:Math.atan2(Math.sin((s.angle||0)+g.angle),Math.cos((s.angle||0)+g.angle))};
+            }
+            return {...s,pts:s.pts.map(p=>rotatePoint(p,g.cx,g.cy,g.angle))};
+        }
+        function rotateSelectionAt(g,p,snap=false) {
+            if (Math.hypot(p.x-g.cx,p.y-g.cy)<4/scale) return;
+            const a=Math.atan2(p.y-g.cy,p.x-g.cx);
+            g.rawAngle+=Math.atan2(Math.sin(a-g.lastAngle),Math.cos(a-g.lastAngle));
+            g.lastAngle=a;
+            const step=Math.PI/12;
+            g.angle=snap?Math.round(g.rawAngle/step)*step:g.rawAngle;
+        }
+
+        // Gleichmäßige Skalierung um die gegenüberliegende Ecke. Die Originalpunkte
+        // bleiben während der Geste unverändert; auch Druck und Strichbreite bleiben proportional.
+        function scaleSelectionStroke(s, g) {
+            if (s.kind === 'text') return {...s,width:s.width*g.factor,x:g.ax+(s.x-g.ax)*g.factor,y:g.ay+(s.y-g.ay)*g.factor};
+            return { ...s, width: s.width * g.factor, pts: s.pts.map(p => ({
+                ...p, x: g.ax + (p.x-g.ax)*g.factor, y: g.ay + (p.y-g.ay)*g.factor
+            })) };
+        }
+        function resizeSelectionAt(g, p) {
+            const dx = p.x-g.start.x, dy = p.y-g.start.y;
+            g.factor = clamp(1+(dx*g.vx+dy*g.vy)/(g.vx*g.vx+g.vy*g.vy), .05, g.maxFactor);
+        }
+        function transformedBounds(b, g) {
+            if (!g || !b) return b;
+            if (g.kind === 'move') return { x: b.x+g.dx, y: b.y+g.dy, r: b.r+g.dx, b: b.b+g.dy };
+            if (g.kind === 'resize') return {
+                x: g.ax+(b.x-g.ax)*g.factor, y: g.ay+(b.y-g.ay)*g.factor,
+                r: g.ax+(b.r-g.ax)*g.factor, b: g.ay+(b.b-g.ay)*g.factor
+            };
+            return b;
+        }
+        function insideBox(p, b, pad = 0) {
+            return b && p.x >= b.x - pad && p.x <= b.r + pad && p.y >= b.y - pad && p.y <= b.b + pad;
+        }
+
+        function smoothPoints(pts) {
+            if (pts.length < 3)
+                return pts;
+            pts = pts.map((b, i, raw) => {
+                if (!i || i === raw.length - 1) return b;
+                const a = raw[i - 1], c = raw[i + 1];
+                const ab = dist(a, b), bc = dist(b, c);
+                if (ab < .001 || bc < .001) return b;
+                const dot = ((b.x-a.x)*(c.x-b.x)+(b.y-a.y)*(c.y-b.y))/(ab*bc);
+                if (dot < .35) return b;
+                const t = ab/(ab+bc);
+                const x = a.x+(c.x-a.x)*t-b.x, y = a.y+(c.y-a.y)*t-b.y;
+                const weight = Math.min(.24, .20 / Math.max(.001, Math.hypot(x,y)));
+                return {x:b.x+x*weight, y:b.y+y*weight, p:b.p};
+            });
+            let out = [pts[0]];
+            for (let i = 0; i < pts.length - 1; i++) {
+                let a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(pts.length - 1, i + 2)];
+                let n = clamp(Math.ceil(dist(b, c) / .75), 1, 32);
+                for (let j = 1; j <= n; j++) {
+                    let t = j / n, t2 = t * t, t3 = t2 * t;
+                    const cat = k => .5 * ((2 * b[k]) + (-a[k] + c[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (-a[k] + 3 * b[k] - 3 * c[k] + d[k]) * t3);
+                    let x = cat('x'), y = cat('y');
+                    const margin = Math.min(.16, dist(b,c)*.12);
+                    x = clamp(x, Math.min(b.x, c.x) - margin, Math.max(b.x, c.x) + margin);
+                    y = clamp(y, Math.min(b.y, c.y) - margin, Math.max(b.y, c.y) + margin);
+                    out.push({ x, y, p: clamp(cat('p'), .08, 1) });
+                }
+            }
+            return out;
+        }
+
+        // Berechnet den Strichradius, optional abhängig von der Druckstärke.
+        function radius(s, p) {
+            return s.width * .5 * (s.pressure ? (.38 + .86 * clamp(p.p, .08, 1)) : 1);
+        }
+
+        // Berechnet eine gefüllte Strichkontur mit runden Enden; Marker ohne interne Alpha-Überlagerung.
+        function outline(s) {
+            const ps = s.pts;
+            if (!ps.length)
+                return [];
+            let p = ps[0];
+            if (ps.length === 1 || ps.every(q => dist(p, q) < .025)) {
+                let r = radius(s, p);
+                return Array.from({ length: 24 }, (_, i) => ({ x: p.x + r * Math.cos(i * Math.PI / 12), y: p.y + r * Math.sin(i * Math.PI / 12) }));
+            }
+            let left = [], right = [], angles = [];
+            for (let i = 0; i < ps.length; i++) {
+                let a = ps[Math.max(0, i - 1)], b = ps[Math.min(ps.length - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y;
+                let angle = Math.hypot(dx, dy) > .0001 ? Math.atan2(dy, dx) : (angles[i - 1] || 0);
+                angles.push(angle);
+                let r = radius(s, ps[i]), nx = -Math.sin(angle) * r, ny = Math.cos(angle) * r;
+                left.push({ x: ps[i].x + nx, y: ps[i].y + ny });
+                right.push({ x: ps[i].x - nx, y: ps[i].y - ny });
+            }
+            let out = left.slice(), end = ps[ps.length - 1], a = angles[angles.length - 1], r = radius(s, end);
+            for (let i = 1; i < 12; i++) {
+                let q = a + Math.PI / 2 - i * Math.PI / 12;
+                out.push({ x: end.x + r * Math.cos(q), y: end.y + r * Math.sin(q) });
+            }
+            out.push(...right.reverse());
+            a = angles[0];
+            r = radius(s, p);
+            for (let i = 1; i < 12; i++) {
+                let q = a - Math.PI / 2 - i * Math.PI / 12;
+                out.push({ x: p.x + r * Math.cos(q), y: p.y + r * Math.sin(q) });
+            }
+            return out;
+        }
+
+        // Wandelt die polygonale Strichkontur in kubische Béziersegmente um.
+        // Tangenten werden an weichen Übergängen verbunden, an spitzen Ecken begrenzt.
+        // Dieselbe Kurvengeometrie wird für Canvas und PDF verwendet. Druckstärke und
+        // transparente Marker bleiben erhalten; kein Rasterbild wird exportiert.
+        function curveOutline(s) {
+            const poly = outline(s), pts = [];
+            for (const p of poly) {
+                if (!pts.length || dist(pts[pts.length-1], p) > .00001) pts.push(p);
+            }
+            if (pts.length > 1 && dist(pts[0], pts[pts.length-1]) < .00001) pts.pop();
+            const n = pts.length;
+            if (n < 3) return {start: pts[0], segments: []};
+            const tangents = pts.map((p, i) => {
+                const a = pts[(i+n-1)%n], b = pts[(i+1)%n];
+                const l = dist(a,p), r = dist(p,b);
+                const ux = (p.x-a.x)/l, uy = (p.y-a.y)/l;
+                const vx = (b.x-p.x)/r, vy = (b.y-p.y)/r;
+                const dot = ux*vx+uy*vy;
+                // Echte Ecken nicht überschwingen lassen.
+                if (dot < .25) return {x:0,y:0,k:0};
+                const len = Math.hypot(ux+vx,uy+vy);
+                return {x:(ux+vx)/len,y:(uy+vy)/len,k:Math.min(l,r)*.55};
+            });
+            const segments = pts.map((p,i) => {
+                const j = (i+1)%n, q = pts[j], a = tangents[i], b = tangents[j];
+                const d = dist(p,q), h1 = Math.min(d/3,a.k), h2 = Math.min(d/3,b.k);
+                return {c1:{x:p.x+a.x*h1,y:p.y+a.y*h1},
+                        c2:{x:q.x-b.x*h2,y:q.y-b.y*h2}, end:q};
+            });
+            return {start:pts[0],segments};
+        }
+
+        // Zeichnet dieselben glatten Vektorkonturen, die später exportiert werden.
+        function paintText(c,s) {
+            c.save(); c.globalAlpha=1; c.fillStyle=s.color;
+            c.font=`${s.width}px ${textFont}`; c.textBaseline='alphabetic'; c.textAlign='left';
+            c.translate(s.x,s.y); c.rotate(s.angle||0);
+            s.text.split('\n').forEach((line,i)=>c.fillText(line,0,s.width*(1+i*1.25)));
+            c.restore();
+        }
+        function paintStroke(c, s) {
+            if (s.kind==='text') {paintText(c,s); return;}
+            const path = curveOutline(s);
+            if (!path.start || !path.segments.length) return;
+            c.save();
+            c.fillStyle = s.color;
+            c.globalAlpha = s.kind === 'marker' ? .32 : 1;
+            c.beginPath();
+            c.moveTo(path.start.x, path.start.y);
+            for (const seg of path.segments)
+                c.bezierCurveTo(seg.c1.x, seg.c1.y, seg.c2.x, seg.c2.y, seg.end.x, seg.end.y);
+            c.closePath();
+            c.fill();
+            c.restore();
+        }
+
+        // Leert die Canvas und stellt die Transformation für Zoom und Pixeldichte ein.
+        function prep(c) {
+            c.setTransform(1, 0, 0, 1, 0, 0);
+            c.clearRect(0, 0, c.canvas.width, c.canvas.height);
+            c.setTransform(c.canvas.width/view.width, 0, 0, c.canvas.height/view.height, 0, 0);
+        }
+
+        // Zeichnet alle bereits gespeicherten Striche auf der mittleren Ebene.
+        function paintMarks() {
+            if (!view)
+                return;
+            prep(marks);
+            for (const s of current())
+                if (!(['move', 'resize', 'rotate'].includes(gesture?.kind) && selection.has(s.id)))
+                    paintStroke(marks, s);
+        }
+
+        // Zeichnet aktuelle Striche, Lasso-Umrandung, Verschiebe- und Skalierungsvorschau.
+        function paintLive() {
+            if (!view)
+                return;
+            prep(ctx);
+            if (gesture?.kind === 'ink') {
+                let s = gesture.stroke;
+                paintStroke(ctx, { ...s, pts: gesture.snapped ? s.pts : smoothPoints(s.pts) });
+            }
+            else if (gesture?.kind === 'lasso') {
+                let p = gesture.points;
+                if (p.length) {
+                    ctx.beginPath();
+                    ctx.moveTo(p[0].x, p[0].y);
+                    for (let i = 1; i < p.length; i++)
+                        ctx.lineTo(p[i].x, p[i].y);
+                    ctx.closePath();
+                    ctx.fillStyle = '#2458c619';
+                    ctx.fill();
+                    ctx.strokeStyle = '#2458c6';
+                    ctx.lineWidth = 1.3 / scale;
+                    ctx.setLineDash([5 / scale, 4 / scale]);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+            }
+            else if (gesture?.kind === 'move') {
+                for (const s of current())
+                    if (selection.has(s.id)) {
+                        ctx.save();
+                        ctx.translate(gesture.dx, gesture.dy);
+                        paintStroke(ctx, s);
+                        ctx.restore();
+                    }
+            }
+            else if (gesture?.kind === 'resize') {
+                for (const s of current())
+                    if (selection.has(s.id))
+                        paintStroke(ctx, scaleSelectionStroke(s, gesture));
+            }
+            else if (gesture?.kind === 'rotate') {
+                for (const s of current())
+                    if (selection.has(s.id)) paintStroke(ctx,rotateSelectionStroke(s,gesture));
+            }
+            const b = transformedBounds(selectedBounds(), gesture);
+            if (b && ['lasso','text'].includes(tool)) {
+                const f = lassoFrame(b), size = 9 / scale;
+                ctx.save();
+                if (gesture?.kind==='rotate') {
+                    ctx.translate(gesture.cx,gesture.cy);
+                    ctx.rotate(gesture.angle);
+                    ctx.translate(-gesture.cx,-gesture.cy);
+                }
+                ctx.strokeStyle = '#2458c6';
+                ctx.lineWidth = 1.2 / scale;
+                ctx.setLineDash([5 / scale, 4 / scale]);
+                ctx.strokeRect(f.x, f.y, f.r-f.x, f.b-f.y);
+                ctx.setLineDash([]);
+                ctx.fillStyle = '#ffffff';
+                for (const h of (tool==='lasso'?lassoCorners(b):[])) {
+                    ctx.fillRect(h.x-size/2, h.y-size/2, size, size);
+                    ctx.strokeRect(h.x-size/2, h.y-size/2, size, size);
+                }
+                if(tool==='lasso') {
+                    const h=rotationHandle(b);
+                    ctx.beginPath(); ctx.moveTo(h.x,h.edge); ctx.lineTo(h.x,h.y); ctx.stroke();
+                    ctx.beginPath(); ctx.arc(h.x,h.y,8/scale,0,Math.PI*2); ctx.fill(); ctx.stroke();
+                    // Kleiner kreisförmiger Pfeil im Drehgriff.
+                    ctx.beginPath(); ctx.arc(h.x,h.y,4.2/scale,-Math.PI*.35,Math.PI*1.25); ctx.stroke();
+                    const a=Math.PI*1.25, ex=h.x+4.2/scale*Math.cos(a), ey=h.y+4.2/scale*Math.sin(a);
+                    ctx.beginPath(); ctx.moveTo(ex+3.2/scale,ey); ctx.lineTo(ex,ey); ctx.lineTo(ex,ey+3.2/scale); ctx.stroke();
+                }
+                ctx.restore();
+                if (gesture?.kind==='rotate') {
+                    const label=`${Math.round(gesture.angle*180/Math.PI)}°`;
+                    ctx.save(); ctx.font=`${12/scale}px system-ui`; ctx.textAlign='center';
+                    const y=Math.max(16/scale,f.y-38/scale), x=(f.x+f.r)/2, w=ctx.measureText(label).width+14/scale;
+                    ctx.fillStyle='#ffffff'; ctx.fillRect(x-w/2,y-13/scale,w,18/scale);
+                    ctx.fillStyle='#2458c6'; ctx.fillText(label,x,y); ctx.restore();
+                }
+            }
+        }
+
+        function pointSeg(p, a, b) {
+            let dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+            return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+        }
+        function cross(a, b, c) {
+            return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+        }
+        function intersects(a, b, c, d) {
+            if (Math.max(a.x, b.x) + 1e-8 < Math.min(c.x, d.x) || Math.max(c.x, d.x) + 1e-8 < Math.min(a.x, b.x) || Math.max(a.y, b.y) + 1e-8 < Math.min(c.y, d.y) || Math.max(c.y, d.y) + 1e-8 < Math.min(a.y, b.y))
+                return false;
+            return cross(a, b, c) * cross(a, b, d) <= 0 && cross(c, d, a) * cross(c, d, b) <= 0;
+        }
+        function segDist(a, b, c, d) {
+            return intersects(a, b, c, d) ? 0 : Math.min(pointSeg(a, c, d), pointSeg(b, c, d), pointSeg(c, a, b), pointSeg(d, a, b));
+        }
+        function inPoly(p, poly) {
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                let a = poly[i], b = poly[j];
+                if ((a.y > p.y) !== (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x)
+                    inside = !inside;
+            }
+            return inside;
+        }
+
+        // Prüft, ob ein Strich vom Lasso erfasst oder geschnitten wird.
+        function lassoHit(s, poly) {
+            let b = bounds(s), x = Infinity, y = Infinity, r = -Infinity, z = -Infinity;
+            for (let p of poly) {
+                x = Math.min(x, p.x);
+                y = Math.min(y, p.y);
+                r = Math.max(r, p.x);
+                z = Math.max(z, p.y);
+            }
+            if (b.r < x || b.x > r || b.b < y || b.y > z)
+                return false;
+            if (s.kind==='text') {
+                const corners=textCorners(s);
+                return corners.some(p=>inPoly(p,poly)) || poly.some(p=>textContains(s,p)) || corners.some((p,i)=>poly.some((q,j)=>intersects(p,corners[(i+1)%4],q,poly[(j+1)%poly.length])));
+            }
+            for (let i = 0; i < s.pts.length; i++) {
+                let p = s.pts[i], q = s.pts[Math.max(0, i - 1)];
+                if (inPoly(p, poly))
+                    return true;
+                for (let j = 0; j < poly.length; j++)
+                    if (segDist(p, q, poly[j], poly[(j + 1) % poly.length]) <= radius(s, p))
+                        return true;
+            }
+            return false;
+        }
+
+        // Prüft, ob der Radierer einen Strich berührt.
+        function strokeHit(s, a, b, r) {
+            if (s.kind==='text') return false; // Textfelder gezielt mit Text/Lasso löschen.
+            let box = bounds(s);
+            if (box.r + r < Math.min(a.x, b.x) || box.x - r > Math.max(a.x, b.x) || box.b + r < Math.min(a.y, b.y) || box.y - r > Math.max(a.y, b.y))
+                return false;
+            return s.pts.some((p, i) => {
+                let q = s.pts[Math.max(0, i - 1)];
+                return segDist(a, b, p, q) <= r + Math.max(radius(s, p), radius(s, q));
+            });
+        }
+
+        // Teilradierer: zerlegt einen Strich an den getroffenen Stellen.
+        function cutStroke(s, a, b, r) {
+            let ps = s.pts, hit = p => pointSeg(p, a, b) <= r + radius(s, p), parts = [], run = [];
+            function append(p) {
+                if (!run.length || dist(run[run.length - 1], p) > .0001)
+                    run.push(p);
+            }
+            function flush() {
+                if (run.length)
+                    parts.push(run);
+                run = [];
+            }
+            let prev = ps[0], was = hit(prev);
+            if (!was)
+                append(prev);
+            for (let i = 1; i < ps.length; i++) {
+                let q = ps[i], p = ps[i - 1], n = Math.max(1, Math.ceil(dist(p, q) / Math.max(.08, Math.min(.8, r / 3))));
+                for (let j = 1; j <= n; j++) {
+                    let next = mix(p, q, j / n), now = hit(next);
+                    if (now !== was) {
+                        let lo = prev, hi = next;
+                        for (let k = 0; k < 9; k++) {
+                            let mid = mix(lo, hi, .5);
+                            if (hit(mid) === was)
+                                lo = mid;
+                            else
+                                hi = mid;
+                        }
+                        if (!was) {
+                            append(lo);
+                            flush();
+                        }
+                        else
+                            append(hi);
+                    }
+                    if (!now)
+                        append(next);
+                    prev = next;
+                    was = now;
+                }
+            }
+            flush();
+            return parts.map((pts, i) => ({ ...s, id: i ? newid() : s.id, pts }));
+        }
+
+        function clearHold(g) {
+            if (g?.timer)
+                clearTimeout(g.timer);
+            if (g)
+                g.timer = 0;
+        }
+
+        // Berechnet den Linienendpunkt; mit Umschalt wird der Winkel in 45°-Schritten eingerastet.
+        function endpoint(g, p, shift) {
+            let a = g.start, dx = p.x - a.x, dy = p.y - a.y;
+            if (shift) {
+                let ang = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI / 4, len = Math.hypot(dx, dy);
+                p = { ...p, x: clamp(a.x + len * Math.cos(ang), 0, view.width), y: clamp(a.y + len * Math.sin(ang), 0, view.height) };
+            }
+            g.stroke.pts = [a, { ...p, p: g.linePressure ?? a.p }];
+        }
+
+        // Formenerkennung: geschlossene Freihandstriche gleichmäßig nach Weglänge abtasten.
+        // Dadurch werden langsam gezeichnete Ecken nicht stärker gewichtet als lange Seiten.
+        function shapeSamples(raw, count = 96) {
+            const pts = [raw[0]], lengths = [0];
+            for (const p of raw.slice(1)) {
+                const d = dist(p, pts[pts.length-1]);
+                if (d > .0001) { pts.push(p); lengths.push(lengths[lengths.length-1]+d); }
+            }
+            const total = lengths[lengths.length-1];
+            if (!total) return null;
+            const out = []; let j = 1;
+            for (let i=0; i<=count; i++) {
+                const at=total*i/count;
+                while (j<lengths.length-1 && lengths[j]<at) j++;
+                out.push(mix(pts[j-1],pts[j],clamp((at-lengths[j-1])/(lengths[j]-lengths[j-1]),0,1)));
+            }
+            return {pts:out,total};
+        }
+        function shapeQuantile(a,q) {
+            const b=a.slice().sort((x,y)=>x-y);
+            return b[Math.round((b.length-1)*q)];
+        }
+        // Ein Umlauf um den Mittelpunkt; Schleifen und mehrfach nachgezogene Formen ablehnen.
+        function shapeWinding(pts,cx,cy) {
+            let sum=0, abs=0;
+            for(let i=0;i<pts.length;i++) {
+                const a=pts[i], b=pts[(i+1)%pts.length];
+                const x=a.x-cx,y=a.y-cy,u=b.x-cx,v=b.y-cy;
+                const ang=Math.atan2(x*v-y*u,x*u+y*v);
+                sum+=ang; abs+=Math.abs(ang);
+            }
+            return Math.abs(Math.abs(sum)-2*Math.PI)<.25 && abs<2*Math.PI*1.35;
+        }
+        // Kreisfit per kleinsten Quadraten mit zentrierten Koordinaten.
+        function fitHeldCircle(pts, total) {
+            const n=pts.length, mx=pts.reduce((a,p)=>a+p.x,0)/n, my=pts.reduce((a,p)=>a+p.y,0)/n;
+            let xx=0,xy=0,yy=0,xz=0,yz=0;
+            for(const p of pts) {
+                const x=p.x-mx,y=p.y-my,z=x*x+y*y;
+                xx+=x*x;xy+=x*y;yy+=y*y;xz+=x*z;yz+=y*z;
+            }
+            const det=xx*yy-xy*xy;
+            if(det<=1e-8) return null;
+            const cx=mx+(yy*xz-xy*yz)/(2*det), cy=my+(xx*yz-xy*xz)/(2*det);
+            const rs=pts.map(p=>Math.hypot(p.x-cx,p.y-cy)), r=rs.reduce((a,b)=>a+b,0)/n;
+            if(r*2*scale<22 || !shapeWinding(pts,cx,cy)) return null;
+            const errors=rs.map(v=>Math.abs(v-r)/r), mean=errors.reduce((a,b)=>a+b,0)/n;
+            if(mean>.12 || shapeQuantile(errors,.9)>.21 || total/(2*Math.PI*r)<.78 || total/(2*Math.PI*r)>1.65) return null;
+            // Die Form muss in die PDF-Seite passen, ohne ihre Geometrie zu verzerren.
+            if(cx-r<0 || cy-r<0 || cx+r>view.width || cy+r>view.height) return null;
+            return {kind:'Kreis',score:mean/2,cx,cy,r};
+        }
+        // Suche nach einem (auch gedrehten) Rechteck mit vier Seiten und echten Ecken.
+        function fitHeldRectangle(pts,total) {
+            let best=null;
+            function tryAngle(angle) {
+                const c=Math.cos(angle),s=Math.sin(angle);
+                const uv=pts.map(p=>({x:p.x*c+p.y*s,y:-p.x*s+p.y*c}));
+                const xs=uv.map(p=>p.x),ys=uv.map(p=>p.y);
+                const l=shapeQuantile(xs,.01),r=shapeQuantile(xs,.99),t=shapeQuantile(ys,.01),b=shapeQuantile(ys,.99);
+                const w=r-l,h=b-t,short=Math.min(w,h);
+                if(short*scale<22 || Math.max(w,h)/short>15) return;
+                const errors=uv.map(p=>Math.min(Math.abs(p.x-l),Math.abs(p.x-r),Math.abs(p.y-t),Math.abs(p.y-b))/short);
+                const mean=errors.reduce((a,b)=>a+b,0)/errors.length;
+                if(best && mean>=best.score) return;
+                if(mean>.075 || shapeQuantile(errors,.9)>.15) return;
+                if(total/(2*(w+h))<.77 || total/(2*(w+h))>1.5) return;
+                const corners=[{x:l,y:t},{x:r,y:t},{x:r,y:b},{x:l,y:b}];
+                if(corners.some(k=>Math.min(...uv.map(p=>dist(p,k)))>short*.20)) return;
+                // Jede der vier Seiten muss auch in ihrer Mitte tatsächlich gezeichnet sein.
+                const mids=corners.map((p,i)=>mix({...p,p:.5},{...corners[(i+1)%4],p:.5},.5));
+                if(mids.some(k=>Math.min(...uv.map(p=>dist(p,k)))>short*.18)) return;
+                const cx=(l+r)/2,cy=(t+b)/2;
+                if(!shapeWinding(uv,cx,cy)) return;
+                best={score:mean,angle,c,s,cx,cy,w,h};
+            }
+            for(let deg=0;deg<90;deg+=2) tryAngle(deg*Math.PI/180);
+            if(!best) return null;
+            const a=best.angle;
+            for(let d=-1.75;d<=1.75;d+=.25) tryAngle(a+d*Math.PI/180);
+            const {c,s,cx,cy,w,h}=best;
+            const square=Math.min(w,h)/Math.max(w,h)>=.85;
+            const hw=(square?(w+h)/2:w)/2, hh=(square?(w+h)/2:h)/2;
+            const corners=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([x,y])=>({x:(cx+x)*c-(cy+y)*s,y:(cx+x)*s+(cy+y)*c}));
+            return {kind:square?'Quadrat':'Rechteck',score:best.score,corners};
+        }
+        // Dreiecke: drei echte Ecken suchen, Seiten durch Geraden approximieren und
+        // nur bei eindeutiger Geometrie auf spezielle Dreieckstypen einrasten.
+        function fitHeldTriangle(pts,total) {
+            const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+            let corners=null, area=0;
+            const candidates=pts.filter((_,i)=>i%2===0);
+            for(let i=0;i<candidates.length-2;i++) for(let j=i+1;j<candidates.length-1;j++) for(let k=j+1;k<candidates.length;k++) {
+                const a=candidates[i],b=candidates[j],c=candidates[k],v=Math.abs(cross(a,b,c));
+                if(v>area) {area=v;corners=[a,b,c];}
+            }
+            if(!corners || !area) return null;
+            const lengths=c=>c.map((p,i)=>dist(p,c[(i+1)%3]));
+            let sides=lengths(corners), height=area/Math.max(...sides);
+            if(height*scale<22 || Math.min(...sides)*scale<22) return null;
+            // Die mittleren Teile jeder Seite sind robuster als die verrauschten Eckpunkte.
+            const lines=corners.map((a,i)=>{
+                const b=corners[(i+1)%3],dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;
+                const group=pts.filter(p=>{
+                    const t=((p.x-a.x)*dx+(p.y-a.y)*dy)/l2;
+                    return t>.12 && t<.88 && pointSeg(p,a,b)<height*.16 && corners.every((q,j)=>j===i || pointSeg(p,a,b)<=pointSeg(p,q,corners[(j+1)%3]));
+                });
+                if(group.length<4) return null;
+                const x=group.reduce((s,p)=>s+p.x,0)/group.length,y=group.reduce((s,p)=>s+p.y,0)/group.length;
+                let xx=0,xy=0,yy=0;
+                for(const p of group){xx+=(p.x-x)**2;xy+=(p.x-x)*(p.y-y);yy+=(p.y-y)**2;}
+                const angle=.5*Math.atan2(2*xy,xx-yy);
+                return {x,y,u:Math.cos(angle),v:Math.sin(angle)};
+            });
+            if(lines.every(Boolean)) {
+                const fitted=lines.map((b,i)=>{
+                    const a=lines[(i+2)%3],det=a.u*b.v-a.v*b.u;
+                    if(Math.abs(det)<.12) return null;
+                    const t=((b.x-a.x)*b.v-(b.y-a.y)*b.u)/det;
+                    return {x:a.x+t*a.u,y:a.y+t*a.v};
+                });
+                if(fitted.every((p,i)=>p && dist(p,corners[i])<height*.25)) corners=fitted;
+            }
+            sides=lengths(corners); height=Math.abs(cross(...corners))/Math.max(...sides);
+            if(height*scale<22 || !shapeWinding(pts,corners.reduce((s,p)=>s+p.x,0)/3,corners.reduce((s,p)=>s+p.y,0)/3)) return null;
+            const errors=pts.map(p=>Math.min(...corners.map((a,i)=>pointSeg(p,a,corners[(i+1)%3])))/height);
+            const mean=errors.reduce((s,e)=>s+e,0)/errors.length;
+            if(mean>.065 || shapeQuantile(errors,.9)>.125 || total/sides.reduce((s,l)=>s+l,0)<.79 || total/sides.reduce((s,l)=>s+l,0)>1.45) return null;
+            if(corners.some(p=>Math.min(...pts.map(q=>dist(p,q)))>height*.18)) return null;
+            if(corners.some((a,i)=>[.25,.5,.75].some(t=>{
+                const b=corners[(i+1)%3],q={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+                return Math.min(...pts.map(p=>dist(p,q)))>height*.15;
+            }))) return null;
+            let kind='Dreieck', result=corners;
+            const ratio=(a,b)=>Math.min(a,b)/Math.max(a,b);
+            const angles=corners.map((a,i)=>{
+                const b=corners[(i+1)%3],c=corners[(i+2)%3];
+                return Math.acos(clamp(((b.x-a.x)*(c.x-a.x)+(b.y-a.y)*(c.y-a.y))/(dist(a,b)*dist(a,c)),-1,1));
+            });
+            const right=angles.findIndex(a=>Math.abs(a-Math.PI/2)<=8*Math.PI/180);
+            if(Math.min(...sides)/Math.max(...sides)>=.86) {
+                // Gleichseitig: Seitenlänge mitteln, Schwerpunkt und Orientierung erhalten.
+                const cx=corners.reduce((s,p)=>s+p.x,0)/3,cy=corners.reduce((s,p)=>s+p.y,0)/3;
+                const r=sides.reduce((s,l)=>s+l,0)/3/Math.sqrt(3), sign=Math.sign(cross(...corners));
+                const phases=corners.map((p,i)=>Math.atan2(p.y-cy,p.x-cx)-sign*i*2*Math.PI/3);
+                const angle=Math.atan2(phases.reduce((s,a)=>s+Math.sin(a),0),phases.reduce((s,a)=>s+Math.cos(a),0));
+                result=corners.map((_,i)=>({x:cx+r*Math.cos(angle+sign*i*2*Math.PI/3),y:cy+r*Math.sin(angle+sign*i*2*Math.PI/3)}));
+                kind='Gleichseitiges Dreieck';
+            } else if(right>=0) {
+                const a=corners[right],b=corners[(right+1)%3],c=corners[(right+2)%3];
+                let l=dist(a,b),m=dist(a,c);
+                const sign=Math.sign(cross(a,b,c)), angle=Math.atan2(b.y-a.y,b.x-a.x)+sign*(angles[right]-Math.PI/2)/2;
+                const iso=ratio(l,m)>=.90;
+                if(iso) l=m=(l+m)/2;
+                result=corners.slice();
+                result[(right+1)%3]={x:a.x+l*Math.cos(angle),y:a.y+l*Math.sin(angle)};
+                result[(right+2)%3]={x:a.x+m*Math.cos(angle+sign*Math.PI/2),y:a.y+m*Math.sin(angle+sign*Math.PI/2)};
+                kind=iso?'Rechtwinklig-gleichschenkliges Dreieck':'Rechtwinkliges Dreieck';
+            } else {
+                const match=corners.map((a,i)=>ratio(dist(a,corners[(i+1)%3]),dist(a,corners[(i+2)%3])));
+                const i=match.indexOf(Math.max(...match));
+                if(match[i]>=.90) {
+                    const a=corners[i],b=corners[(i+1)%3],c=corners[(i+2)%3],dx=c.x-b.x,dy=c.y-b.y,l=dist(b,c),mx=(b.x+c.x)/2,my=(b.y+c.y)/2;
+                    const h=((a.x-mx)*(-dy)+(a.y-my)*dx)/l;
+                    result=corners.slice();result[i]={x:mx-h*dy/l,y:my+h*dx/l};kind='Gleichschenkliges Dreieck';
+                }
+            }
+            return {kind,score:mean,corners:result};
+        }
+        // Erkannte Vielecke geometrisch unverändert an den PDF-Seitenrändern ausrichten.
+        // Rechtecke: kleinstmögliche Drehung. Dreiecke: passende Grundseite.
+        function alignHeldPolygon(shape) {
+            const pts=shape.corners, n=pts.length;
+            const cx=pts.reduce((a,p)=>a+p.x,0)/n,cy=pts.reduce((a,p)=>a+p.y,0)/n;
+            const edges=pts.map((a,i)=>{
+                const b=pts[(i+1)%n], angle=Math.atan2(b.y-a.y,b.x-a.x);
+                return {i,a,b,angle,delta:Math.atan2(Math.sin(2*angle),Math.cos(2*angle))/2,midY:(a.y+b.y)/2};
+            });
+            let candidates=edges;
+            if(n===3 && shape.kind.startsWith('Rechtwinklig')) {
+                // Hypotenuse ausschließen; eine Kathete waagerecht, die andere senkrecht.
+                const longest=edges.reduce((a,b)=>dist(a.a,a.b)>dist(b.a,b.b)?a:b);
+                candidates=edges.filter(e=>e!==longest);
+            } else if(n===3 && shape.kind==='Gleichschenkliges Dreieck') {
+                // Die Seite gegenüber der Spitze ist die Grundseite.
+                const apex=pts.map((a,i)=>Math.abs(dist(a,pts[(i+1)%3])-dist(a,pts[(i+2)%3])));
+                const i=apex.indexOf(Math.min(...apex));
+                candidates=[edges[(i+1)%3]];
+            }
+            // Bei gleich guten Winkeln die weiter unten liegende Seite bevorzugen.
+            const edge=candidates.reduce((a,b)=>Math.abs(b.delta)<Math.abs(a.delta)-1e-8 || (Math.abs(Math.abs(b.delta)-Math.abs(a.delta))<=1e-8 && b.midY>a.midY)?b:a);
+            let corners=pts.map(p=>rotatePoint(p,cx,cy,-edge.delta));
+            const b=pointBounds(corners);
+            // Nahe am Rand nur verschieben, niemals stauchen oder Winkel verändern.
+            if(b.r-b.x>view.width+1e-7 || b.b-b.y>view.height+1e-7) return null;
+            const dx=b.x<0?-b.x:b.r>view.width?view.width-b.r:0;
+            const dy=b.y<0?-b.y:b.b>view.height?view.height-b.b:0;
+            corners=corners.map(p=>({x:p.x+dx,y:p.y+dy}));
+            return {...shape,corners};
+        }
+        function recognizeHeldShape(raw) {
+            if(raw.length<5) return null;
+            const sample=shapeSamples(raw);
+            if(!sample) return null;
+            const {pts,total}=sample, xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+            const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+            if(Math.min(w,h)*scale<22 || total*scale<65) return null;
+            if(dist(pts[0],pts[pts.length-1])>Math.min(Math.min(w,h)*.32,total*.10)) return null;
+            const circle=fitHeldCircle(pts,total), rect=fitHeldRectangle(pts,total), tri=fitHeldTriangle(pts,total);
+            if(tri && (!rect || tri.score<rect.score) && (!circle || tri.score<circle.score)) return alignHeldPolygon(tri);
+            if(rect && (!circle || rect.score<=circle.score*1.1+.003)) return alignHeldPolygon(rect);
+            return circle;
+        }
+        // Formen als normale Vektorstriche ablegen: Projektformat, Radierer, Lasso,
+        // Kopieren, Rückgängig und der bisherige PDF-Export bleiben unverändert kompatibel.
+        function heldShapePoints(shape, pressure, width) {
+            if(shape.kind==='Kreis') {
+                const n=clamp(Math.ceil(2*Math.PI*shape.r/2),96,360);
+                const out=Array.from({length:n},(_,i)=>({x:shape.cx+shape.r*Math.cos(i*2*Math.PI/n),y:shape.cy+shape.r*Math.sin(i*2*Math.PI/n),p:pressure}));
+                return out.concat({...out[0]});
+            }
+            const corners=shape.corners.map(p=>({...p,p:pressure}));
+            const mid=mix(corners[0],corners[1],.5);
+            const vertices=[mid,...corners.slice(1),corners[0],mid], out=[mid];
+            for(let i=1;i<vertices.length;i++) {
+                const a=vertices[i-1],b=vertices[i],len=dist(a,b),n=Math.max(2,Math.min(160,Math.ceil(len/3)));
+                const edge=Math.min(.2,Math.max(.02,width*.22)/len);
+                const ts=[edge,...Array.from({length:n-1},(_,j)=>(j+1)/n),1-edge,1].sort((a,b)=>a-b);
+                for(const t of ts) {const p=mix(a,b,t);if(dist(out[out.length-1],p)>.00001) out.push(p);}
+            }
+            return out;
+        }
+        // Startet den Halte-Timer: erst geschlossene Formen, dann gerade Linien prüfen.
+        function armHold(g, p) {
+            clearHold(g);
+            g.anchor = p;
+            const shapesOn = g.stroke.kind==='pen' && $('shapes').checked;
+            if ((!$('straight').checked && !shapesOn) || g.snapped) return;
+            g.timer = setTimeout(() => {
+                g.timer=0;
+                if (gesture !== g || g.kind !== 'ink') return;
+                if(g.stroke.kind==='pen' && $('shapes').checked) {
+                    const shape=recognizeHeldShape(g.stroke.pts);
+                    if(shape) {
+                        g.snapped=true; g.shapeKind=shape.kind;
+                        g.stroke.pts=heldShapePoints(shape,.5,g.stroke.width);
+                        g.stroke.pressure=false;
+                        schedule(); say(shape.kind+' erkannt · zum Speichern Stift abheben');
+                        return;
+                    }
+                }
+                if (!$('straight').checked || dist(g.start, g.last)*scale<10) return;
+                const length=dist(g.start,g.last);
+                if (g.stroke.pts.some(q=>pointSeg(q,g.start,g.last)>Math.max(1.3/scale,length*.045))) return;
+                g.linePressure = g.stroke.pts.reduce((sum, q) => sum + q.p, 0) / g.stroke.pts.length;
+                g.start = { ...g.start, p: g.linePressure };
+                g.snapped = true;
+                endpoint(g, g.last, g.shift);
+                schedule();
+                say('Gerade Linie · Ende kann noch bewegt werden');
+            }, 480);
+        }
+
+        // Fügt Stiftpunkte hinzu oder verändert den Endpunkt einer bereits begradigten Linie.
+        function addInk(g, p, shift = false) {
+            g.last = p;
+            g.shift = shift;
+            if (g.snapped) {
+                if (!g.shapeKind) endpoint(g, p, shift);
+                return;
+            }
+            let ps = g.stroke.pts, last = ps[ps.length - 1];
+            if (dist(last, p) * scale >= .15 || Math.abs(last.p - p.p) > .06) {
+                ps.push(p);
+            }
+            if (dist(g.anchor, p) * scale > 2.4)
+                armHold(g, p);
+        }
+
+
+function record(k=pageIndex){return records[k]??=( {undo:[],redo:[],w:0,h:0} );}
+function commit(before,after){if(JSON.stringify(before)===JSON.stringify(after))return;let r=record();r.undo.push(clone(before));if(r.undo.length>100)r.undo.shift();r.redo=[];update();}
+function update(){if(!pageIndex)return;const r=record();$('inkundo').disabled=!r.undo.length;$('inkredo').disabled=!r.redo.length;$('inkclear').disabled=!current().length;$('inkcopy').disabled=$('inkduplicate').disabled=$('inkdelete').disabled=!selection.size;$('inkpaste').disabled=!clipboard;$('inkedit').disabled=!selectedText();}
+function setTool(t){if(gesture)return;tool=t;selection.clear();$('inkread').classList.toggle('active',t==='hand');document.querySelectorAll('[data-ink]').forEach(b=>b.classList.toggle('active',b.dataset.ink===t));$('inkstyle').hidden=!['pen','marker'].includes(t);$('inkeraser').hidden=t!=='eraser';$('inktextopts').hidden=t!=='text';$('inklasso').hidden=t!=='lasso';if(prefs[t]){$('inkcolor').value=prefs[t].color;$('inkhex').value=prefs[t].color;$('inkwidth').max=t==='marker'?36:8;$('inkwidth').value=prefs[t].width;$('inkwidthval').textContent=String(prefs[t].width).replace('.',',');}if(canvas){canvas.classList.toggle('enabled',t!=='hand');canvas.classList.toggle('touch-scroll',$('inktouch').checked);canvas.style.cursor=t==='text'?'text':t==='eraser'?'cell':t==='laser'?'none':'crosshair';paintMarks();paintLive();} $('inklaser').style.display='none';say(({hand:'Lesemodus – Schaltflächen bedienbar',pen:'Stift',marker:'Marker',eraser:'Radierer',text:'Textfeld',lasso:'Lasso',laser:'Laserpointer'})[t]);update();}
+function keyFor(panel){return panel.id==='quiz'?'quiz:'+($('result').hidden?index:'result'):panel.id;}
+function resize(){if(!activePanel||activePanel.hidden||!canvas)return;let w=activePanel.clientWidth,h=activePanel.clientHeight;if(!w||!h)return;let r=record();if(!r.w){r.w=w;r.h=h;}view={width:r.w,height:h*r.w/w};scale=w/r.w;r.h=view.height;const d=Math.min(3,Math.max(2,devicePixelRatio||1));for(const c of [canvas,marks.canvas]){c.width=Math.round(w*d);c.height=Math.round(h*d);}paintMarks();paintLive();}
+function mount(){if(gesture)endGesture(null,true);const p=pages[page];if(!p)return;const k=keyFor(p);if(activePanel===p&&pageIndex===k){resize();return;}if(resizeObserver)resizeObserver.disconnect();if(activePanel){activePanel.querySelectorAll('.inklayer').forEach(x=>x.remove());}activePanel=p;pageIndex=k;notes[k]??=[];selection.clear();const c1=document.createElement('canvas'),c2=document.createElement('canvas');c1.className='inklayer';c2.className='inklayer inklive';c2.setAttribute('aria-label','Schreibfläche');c2.tabIndex=0;p.append(c1,c2);marks=c1.getContext('2d');canvas=c2;ctx=c2.getContext('2d');bindCanvas(c2);resize();resizeObserver=new ResizeObserver(()=>resize());resizeObserver.observe(p);setTool(tool);update();}
+window.inkPageChanged=mount;
+function point(e,free=false){const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/scale,y=(e.clientY-r.top)/scale;return{x:free?x:clamp(x,0,view.width),y:free?y:clamp(y,0,view.height),p:e.pointerType==='pen'?clamp(e.pressure||.35,.08,1):.5};}
+function erase(a,b,g){let out=[],changed=false;for(const s of current()){if(!strokeHit(s,a,b,eraserSize/2)){out.push(s);continue;}changed=true;if($('erasemode').value==='partial')out.push(...cutStroke(s,a,b,eraserSize/2));}if(changed){notes[pageIndex]=out;g.changed=true;schedule();}}
+function laser(e){const l=$('inklaser');l.style.left=e.clientX+'px';l.style.top=e.clientY+'px';l.style.display='block';}
+function openText(p,obj){textDraft={p,obj,key:pageIndex};$('inktextvalue').value=obj?.text||'';$('inktextdialog').showModal();$('inktextvalue').focus();}
+$('inktextcancel').onclick=()=>$('inktextdialog').close();$('inktextform').onsubmit=e=>{e.preventDefault();if(!textDraft||textDraft.key!==pageIndex)return;let text=$('inktextvalue').value.trim();if(!text)return;let before=current().slice(),d=textDraft;let obj=d.obj?{...d.obj,text}:{id:newid(),kind:'text',x:d.p.x,y:d.p.y,width:clamp(Number($('inktextsize').value)||16,6,96),color:$('inktextcolor').value,text,angle:0};notes[pageIndex]=d.obj?before.map(s=>s.id===obj.id?obj:s):[...before,obj];selection=new Set([obj.id]);commit(before,current());$('inktextdialog').close();paintMarks();paintLive();update();};
+function bindCanvas(c){c.addEventListener('pointerdown',e=>{if(gesture||tool==='hand'||(e.pointerType==='touch'&&$('inktouch').checked)||!(e.button===0||e.button===5))return;e.preventDefault();c.focus({preventScroll:true});let p=point(e),t=e.button===5?'eraser':tool;if(t==='laser'){laser(e);return;}let obj=t==='text'?textAt(p):null;if(t==='text'&&!obj){selection.clear();paintLive();openText(p);return;}c.setPointerCapture(e.pointerId);if(t==='eraser'){gesture={kind:'erase',id:e.pointerId,before:current().slice(),last:p,changed:false};selection.clear();erase(p,p,gesture);schedule();return;}if(t==='text'){selection=new Set([obj.id]);gesture={kind:'move',id:e.pointerId,start:p,dx:0,dy:0,before:current().slice()};schedule();return;}if(t==='lasso'){const b=selectedBounds(),h=lassoHandle(p,b);if(h?.rotate){let cx=(b.x+b.r)/2,cy=(b.y+b.b)/2;gesture={kind:'rotate',id:e.pointerId,cx,cy,angle:0,rawAngle:0,lastAngle:Math.atan2(p.y-cy,p.x-cx),before:current().slice()};}else if(h){let f=lassoFrame(b);gesture={kind:'resize',id:e.pointerId,start:p,factor:1,ax:h.ax,ay:h.ay,vx:h.x===f.x?-(f.r-f.x):f.r-f.x,vy:h.y===f.y?-(f.b-f.y):f.b-f.y,maxFactor:20,before:current().slice()};}else if(insideBox(p,lassoFrame(b),3/scale)){gesture={kind:'move',id:e.pointerId,start:p,dx:0,dy:0,before:current().slice()};}else{selection.clear();gesture={kind:'lasso',id:e.pointerId,points:[p]};}schedule();return;}let style=prefs[t];if(!style)return;selection.clear();gesture={kind:'ink',id:e.pointerId,start:p,last:p,anchor:p,shift:e.shiftKey,stroke:{id:newid(),kind:t,color:style.color,width:style.width,pressure:t==='pen'&&$('pressure').checked&&e.pointerType==='pen',pts:[p]},before:current().slice()};armHold(gesture,p);schedule();});
+c.addEventListener('pointermove',e=>{if(tool==='laser'){laser(e);return;}if(!gesture||gesture.id!==e.pointerId)return;let g=gesture,p=point(e,true);if(g.kind==='ink'){let evs=e.getCoalescedEvents?.()||[];if(!evs.length)evs=[e];for(const v of evs)addInk(g,point(v),e.shiftKey);}else if(g.kind==='erase'){erase(g.last,p,g);g.last=p;}else if(g.kind==='lasso'){if(dist(g.points.at(-1),p)>1)g.points.push(p);}else if(g.kind==='move'){g.dx=p.x-g.start.x;g.dy=p.y-g.start.y;}else if(g.kind==='rotate')rotateSelectionAt(g,p,e.shiftKey);else if(g.kind==='resize')resizeSelectionAt(g,p);schedule();});
+c.addEventListener('pointerup',e=>endGesture(e));c.addEventListener('pointercancel',e=>endGesture(e,true));c.addEventListener('lostpointercapture',e=>{if(gesture?.id===e.pointerId)endGesture(e,true)});c.addEventListener('pointerleave',()=>$('inklaser').style.display='none');c.addEventListener('dblclick',e=>{if(tool==='text'){let obj=textAt(point(e));if(obj)openText(null,obj);}});}
+function endGesture(e,cancel=false){let g=gesture;if(!g||e&&e.pointerId!==g.id)return;clearHold(g);gesture=null;if(cancel){if(g.before)notes[pageIndex]=g.before;}else if(g.kind==='ink'){if(e&&!g.snapped)addInk(g,point(e),e.shiftKey);let s={...g.stroke,pts:g.snapped?g.stroke.pts:smoothPoints(g.stroke.pts)};notes[pageIndex]=[...current(),s];}else if(g.kind==='lasso'){selection=new Set(current().filter(s=>g.points.length>2?lassoHit(s,g.points):insideBox(g.points[0],bounds(s),4/scale)).map(s=>s.id));}else if(g.kind==='move'||g.kind==='resize'||g.kind==='rotate'){notes[pageIndex]=current().map(s=>selection.has(s.id)?(g.kind==='move'?moveObject(s,g.dx,g.dy):g.kind==='resize'?scaleSelectionStroke(s,g):rotateSelectionStroke(s,g)):s);}if(!cancel&&g.before)commit(g.before,current());paintMarks();paintLive();update();}
+function historyStep(redo=false){if(gesture)return;let r=record(),a=redo?r.redo:r.undo,b=redo?r.undo:r.redo;if(!a.length)return;b.push(clone(current()));notes[pageIndex]=a.pop();selection.clear();paintMarks();paintLive();update();}
+function copy(){if(!selection.size)return;clipboard=clone(current().filter(s=>selection.has(s.id)));update();say('Auswahl kopiert');}
+function paste(){if(!clipboard||gesture)return;let before=current().slice(),b=clipboard.map(s=>({...moveObject(clone(s),12,12),id:newid()}));notes[pageIndex]=before.concat(b);setTool('lasso');selection=new Set(b.map(s=>s.id));commit(before,current());paintMarks();paintLive();update();}
+function del(){let before=current().slice();notes[pageIndex]=before.filter(s=>!selection.has(s.id));selection.clear();commit(before,current());paintMarks();paintLive();update();}
+function toggle(){let p=$('inkpanel');p.hidden=!p.hidden;$('inktoggle').setAttribute('aria-expanded',String(!p.hidden));}
+$('inktoggle').onclick=toggle;$('inkread').onclick=()=>setTool('hand');document.querySelectorAll('[data-ink]').forEach(b=>b.onclick=()=>setTool(b.dataset.ink));$('inkcolor').oninput=e=>{if(prefs[tool])prefs[tool].color=e.target.value;$('inkhex').value=e.target.value;};$('inkhex').onchange=e=>{let v=e.target.value.trim();if(/^#[0-9a-f]{6}$/i.test(v)&&prefs[tool]){prefs[tool].color=v;$('inkcolor').value=v;}};$('inkwidth').oninput=e=>{if(prefs[tool])prefs[tool].width=+e.target.value;$('inkwidthval').textContent=e.target.value.replace('.',',');};function setErase(v){eraserSize=clamp(Number(v)||3,.5,60);$('inkerase').value=Math.min(20,eraserSize);$('inkerasefine').value=eraserSize;}$('inkerase').oninput=e=>setErase(e.target.value);$('inkerasefine').onchange=e=>setErase(e.target.value);$('inkfine').onclick=()=>{setErase(3);$('erasemode').value='partial';};$('inktouch').onchange=()=>canvas?.classList.toggle('touch-scroll',$('inktouch').checked);$('inkundo').onclick=()=>historyStep();$('inkredo').onclick=()=>historyStep(true);$('inkcopy').onclick=copy;$('inkpaste').onclick=paste;$('inkduplicate').onclick=()=>{copy();paste();};$('inkdelete').onclick=del;$('inkedit').onclick=()=>{let obj=selectedText();if(obj)openText(null,obj);};$('inkclear').onclick=()=>{if(current().length&&confirm('Alle Notizen dieses Lernabschnitts löschen?')){let before=current().slice();notes[pageIndex]=[];selection.clear();commit(before,current());paintMarks();paintLive();}};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||$('inktextdialog').open||e.altKey||e.repeat)return;let k=e.key.toLowerCase();if(e.ctrlKey||e.metaKey){if(k==='z'){e.preventDefault();historyStep(e.shiftKey);}else if(k==='y'){e.preventDefault();historyStep(true);}else if(k==='c'&&selection.size){e.preventDefault();copy();}else if(k==='v'&&clipboard){e.preventDefault();paste();}else if(k==='d'&&selection.size){e.preventDefault();copy();paste();}return;}const map={s:'pen',m:'marker',r:'eraser',x:'text',e:'lasso',l:'laser',h:'hand'};if(map[k]){e.preventDefault();setTool(map[k]);}else if(k==='t'){e.preventDefault();toggle();}else if(k==='delete'&&selection.size){e.preventDefault();del();}else if(k==='escape'){selection.clear();paintLive();setTool('hand');}});
+
+function overlayImage(panel,k){let r=records[k],ns=notes[k];if(!ns?.length||!r?.w)return;const c=document.createElement('canvas');c.width=Math.ceil(r.w*2);c.height=Math.ceil(r.h*2);let cc=c.getContext('2d');cc.scale(2,2);for(let n of ns)paintStroke(cc,n);let img=document.createElement('img');img.className='ink-print-mark';img.alt='Handschriftliche Notizen';img.src=c.toDataURL();img.style.height=(r.h/r.w*100)+'%';img.style.height='100%';panel.append(img);}
+function stripIds(el){el.querySelectorAll('.inklayer').forEach(x=>x.remove());el.querySelectorAll('[id]').forEach(x=>{if(x.closest('svg')){const old=x.id,nu='print-'+old;x.id=nu;el.querySelectorAll('[marker-end]').forEach(y=>{if(y.getAttribute('marker-end')==='url(#'+old+')')y.setAttribute('marker-end','url(#'+nu+')');});return;}x.removeAttribute('id')});el.removeAttribute('id');}
+function printBook(){if(gesture)endGesture(null,true);const book=$('printbook');book.replaceChildren();let visible=pages[page],normalWidth=visible.clientWidth+2||950;
+for(let i=0;i<pages.length-1;i++){let p=pages[i],key=p.id,cl=p.cloneNode(true);cl.hidden=false;stripIds(cl);let r=records[key],w=r?.w? r.w+2:normalWidth;cl.style.width=w+'px';cl.style.maxWidth='none';cl.style.margin='0';if(cl.querySelector('.anim')){const a=cl.querySelector('.anim');a.querySelectorAll('.transfer').forEach(g=>g.classList.add('show'));a.querySelector('.balance').textContent=key==='sparseite'?'103 €':'0 €';let st=a.querySelector('.stage');st.innerHTML=key==='sparseite'?'<strong>Nach einem Jahr:</strong> Lisa erhält 3 € Sparzinsen. Ihr Guthaben wächst von 100 € auf 103 €.':'<strong>Nach einem Jahr:</strong> Der Kunde zahlt 100 € und 5 € Kreditzinsen zurück. Seine Schulden betragen danach 0 €.';a.querySelector('.step-count').textContent='Ein Jahr vergangen';}cl.querySelectorAll('button,.step-count').forEach(b=>b.classList.add('print-hide'));if(i===0){let a=cl.querySelector('.video-link');if(a){let url=document.createElement('span');url.className='print-url';url.textContent='www.youtube.com/watch?v=FEOAt1n8-TY';a.querySelector('.video-open').after(url);}}let sheet=document.createElement('div');sheet.className='print-page';sheet.append(cl);book.append(sheet);overlayImage(cl,key);sheet.style.setProperty('--sheet-width',w);}
+let quiz=document.createElement('div');quiz.className='print-quiz';let title=document.createElement('h2');title.textContent='07 · Wissen überprüfen – Quiz';quiz.append(title);let p=document.createElement('p');p.textContent='Kreuze jeweils die richtige Antwort an.';quiz.append(p);Q.forEach((q,i)=>{let item=document.createElement('div');item.className='print-question';let h=document.createElement('h3');h.textContent=(i+1)+'. '+q[1];item.append(h);q[2].forEach((a,j)=>{let t=document.createElement('p');t.textContent=(answers[i]===j?'☒ ':'☐ ')+ 'ABCD'[j]+'. '+a;item.append(t);});if(answers[i]!==undefined){let t=document.createElement('p');t.className='solution';t.textContent='Richtige Antwort: '+ 'ABCD'[q[3]]+' · '+q[4];item.append(t);}quiz.append(item);});book.append(quiz);
+// Print handwritten notes from each quiz question on their own labelled page.
+for(let k of Object.keys(notes).filter(k=>k.startsWith('quiz:')&&notes[k]?.length)){let r=records[k];if(!r)continue;let sheet=document.createElement('div');sheet.className='print-page';let h=document.createElement('h2');h.className='print-page-title';h.textContent=k==='quiz:result'?'Notizen zur Quiz-Auswertung':'Notizen zu Quizfrage '+(+k.split(':')[1]+1);sheet.append(h);let cl=document.createElement('div');cl.className='panel';cl.style.width=(r.w+2)+'px';cl.style.height=(r.h+2)+'px';cl.style.position='relative';sheet.append(cl);book.append(sheet);overlayImage(cl,k);sheet.style.setProperty('--sheet-width',r.w+2);}
+// Measure print clones while invisible, then scale each learning page to printable A4 width/height.
+book.style.cssText='display:block;position:absolute;left:-20000px;top:0;width:700px;visibility:hidden;';for(const sh of book.querySelectorAll('.print-page')){let panel=sh.querySelector('.panel');if(!panel)continue;let w=panel.offsetWidth,h=panel.offsetHeight;let factor=Math.min(1,700/Math.max(1,w),990/Math.max(1,h));panel.style.zoom=factor;sh.style.minHeight='0';}book.style.cssText='';}
+$('inkprint').onclick=()=>{printBook();window.print();};window.addEventListener('beforeprint',()=>{if(!document.getElementById('printbook').children.length)printBook();});window.addEventListener('afterprint',()=>{$('printbook').replaceChildren();});
+mount();})();
+</script></body></html>
