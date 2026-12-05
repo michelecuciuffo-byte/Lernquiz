@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaktiver Einheitskreis</title>
+<style>
+:root{color-scheme:light;--ink:#172334;--muted:#627185;--blue:#2263b6;--red:#c3443c;--green:#21805c;--line:#dce4ec}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:28px 24px}header{margin-bottom:20px}h1{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0 0 7px;letter-spacing:-.025em}p{margin:0;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 20px #192c4610}.plot{padding:10px;overflow:hidden}svg{display:block;width:100%;height:auto;max-height:76vh;touch-action:none;user-select:none;-webkit-user-select:none}aside{padding:20px}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}.angle{font-size:44px;font-weight:650;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.2;margin:7px 0 2px}.rad{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}.value{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e8edf2;font-variant-numeric:tabular-nums}.value strong{font-size:20px;font-weight:650}.value span{font-size:14px}.cos{color:var(--blue)}.sin{color:var(--red)}.controls{margin-top:20px}label{font-size:14px;font-weight:600;display:block;margin-bottom:8px}input[type=range]{width:100%;accent-color:var(--green);margin:0;cursor:pointer}.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:8px 3px;cursor:pointer}button:hover{background:#edf4fb}button:focus-visible,input:focus-visible,#handle:focus-visible{outline:3px solid #83b9fc;outline-offset:3px}button.active{background:#e8f4ed;border-color:#a6d4ba;color:#176443}.options{border-top:1px solid #e8edf2;margin-top:18px;padding-top:13px}.check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;margin:8px 0;cursor:pointer}.check input{accent-color:var(--blue)}.note{font-size:12px;margin-top:14px}.wide{width:100%;margin-top:10px}svg text{font-family:inherit}.tick-label{fill:#637082;font-size:13px;font-variant-numeric:tabular-nums}.axis-label{fill:#172334;font-size:19px;font-style:italic}.geom-label{font-size:17px;font-weight:650;paint-order:stroke;stroke:white;stroke-width:5px;stroke-linejoin:round}.halo{paint-order:stroke;stroke:white;stroke-width:5px;stroke-linejoin:round}#handle{cursor:grab}#handle:active{cursor:grabbing}#hitCircle{cursor:crosshair}.legend{display:flex;gap:15px;flex-wrap:wrap;padding:6px 12px 12px;font-size:12px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:19px;height:3px;border-radius:4px;display:inline-block}body.full main{max-width:1550px}body.full header,body.full aside{display:none}body.full .layout{display:block}body.full svg{max-height:90vh}body.full .plot{position:relative}#exitFocus{display:none;position:fixed;top:10px;right:10px;z-index:5;padding:8px 14px}body.full #exitFocus{display:block}@media(max-width:850px){main{padding:16px 10px}.layout{grid-template-columns:1fr}svg{max-height:none}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{margin-top:0}.options{margin-top:0}.angle{font-size:36px}}@media(max-width:500px){aside{display:block}.controls{margin-top:18px}.options{margin-top:18px}}@media print{body{background:white}main{padding:0}header p,.controls,.options,.note,.wide,#exitFocus{display:none}.panel{box-shadow:none;border:0}.layout{grid-template-columns:1fr 180px}svg{max-height:none}}
+/* Compact, viewport-filling circle; no unused space around a square SVG. */
+main{max-width:none;padding:10px 12px}header{margin-bottom:8px}h1{font-size:clamp(23px,2.4vw,30px);margin-bottom:3px}header p{font-size:14px}.layout{grid-template-columns:minmax(0,max-content) 265px;gap:12px;justify-content:center}.plot{padding:2px}.plot svg{width:min(calc(100vw - 310px),calc(100vh - 105px));width:min(calc(100vw - 310px),calc(100dvh - 105px));height:auto;max-height:none}.legend{padding:3px 8px 6px;gap:10px;justify-content:center}aside{padding:14px}body.full main{max-width:none;padding:4px}body.full .layout{display:flex;justify-content:center}body.full .plot svg{width:min(calc(100vw - 14px),calc(100vh - 32px));width:min(calc(100vw - 14px),calc(100dvh - 32px));max-height:none}body.full .legend{padding:2px 6px 4px}@media(max-width:850px){main{padding:8px 6px}.layout{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}.plot svg{width:min(calc(100vw - 18px),calc(100vh - 90px));width:min(calc(100vw - 18px),calc(100dvh - 90px));max-height:none}aside{width:100%;max-width:740px}}@media print{.layout{grid-template-columns:1fr 180px}.plot svg,body.full .plot svg{width:100%;max-height:none}}
+
+/* Optional tangent construction and collapsible side panel. */
+:root{--purple:#8050ad}.tan{color:var(--purple)}[hidden]{display:none!important}header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}#panelToggle{flex:none;padding:7px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}#panelChevron{font-size:17px;line-height:1}.layout:has(aside[hidden]){grid-template-columns:minmax(0,max-content)}body.panel-collapsed:not(.full) .plot svg{width:min(calc(100vw - 30px),calc(100vh - 105px));width:min(calc(100vw - 30px),calc(100dvh - 105px))}#tanGroup{pointer-events:none}.tan-caption{font-size:13px;font-weight:600;fill:var(--purple)}#tanLegend[hidden]{display:none!important}#tanRead{font-size:19px;text-align:right}#tanNotice{font-size:12px;margin:6px 0 0;color:var(--purple)}@media(max-width:500px){#panelToggle{font-size:12px;padding:6px 8px}header{align-items:flex-start}body.panel-collapsed:not(.full) .plot svg{width:min(calc(100vw - 18px),calc(100dvh - 110px))}}@media print{#panelToggle{display:none}}
+</style>
+</head>
+<body>
+<main><header><div><h1>Der Einheitskreis</h1><p>Ziehe den blauen Punkt auf dem Kreis und beobachte, wie sich das Dreieck und der Winkel verändern.</p></div><button id="panelToggle" type="button" aria-controls="sidePanel" aria-expanded="true"><span id="panelChevron" aria-hidden="true">›</span><span id="panelToggleText">Wertebox einklappen</span></button></header>
+<div class="layout"><section class="panel plot" aria-label="Interaktives Koordinatensystem">
+<svg id="plot" viewBox="0 0 740 740" xmlns="http://www.w3.org/2000/svg" aria-label="Einheitskreis mit rechtwinkligem Dreieck" role="group">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#344252"/></marker></defs>
+<g id="grid"></g><g id="axes"></g>
+<circle cx="370" cy="370" r="327" fill="none" stroke="#344252" stroke-width="2.5"/>
+<circle id="hitCircle" cx="370" cy="370" r="327" fill="none" stroke="transparent" stroke-width="28"/>
+<g id="tanGroup" visibility="hidden">
+<line x1="697" y1="18" x2="697" y2="722" stroke="#8050ad" stroke-opacity=".55" stroke-dasharray="6 5" stroke-width="1.7"/>
+<line id="tanRay" stroke="#8050ad" stroke-opacity=".65" stroke-dasharray="7 5" stroke-width="2"/>
+<line id="tanSegment" stroke="#8050ad" stroke-width="4" stroke-linecap="round"/>
+<path id="tanArrow" fill="none" stroke="#8050ad" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="tanBase" cx="697" cy="370" r="3" fill="#8050ad"/>
+<circle id="tanPoint" r="5" fill="#8050ad" stroke="white" stroke-width="1.5"/>
+<text id="tanLabel" text-anchor="end" dominant-baseline="central" fill="#8050ad" class="geom-label">tan α</text>
+<text id="tanEdgeLabel" text-anchor="end" class="tan-caption halo"/>
+</g>
+<g id="geometry" pointer-events="none">
+<path id="triangle" fill="#4284d3" fill-opacity=".10" stroke="none"/>
+<line id="horizontal" stroke="#2263b6" stroke-width="3.5" stroke-linecap="round"/>
+<line id="vertical" stroke="#c3443c" stroke-width="3.5" stroke-linecap="round"/>
+<line id="radius" x1="370" y1="370" stroke="#273747" stroke-width="3" stroke-linecap="round"/>
+<path id="rightAngle" fill="none" stroke="#556477" stroke-width="1.7"/>
+<path id="angleFill" fill="#21805c" fill-opacity=".09"/>
+<path id="angleArc" fill="none" stroke="#21805c" stroke-width="3" stroke-linecap="round"/>
+<text id="angleText" text-anchor="middle" dominant-baseline="central" fill="#21805c" class="geom-label"/>
+<text id="cosLabel" text-anchor="middle" dominant-baseline="central" fill="#2263b6" class="geom-label">cos α</text>
+<text id="sinLabel" text-anchor="middle" dominant-baseline="central" fill="#c3443c" class="geom-label">sin α</text>
+<text id="rLabel" text-anchor="middle" dominant-baseline="central" fill="#273747" class="geom-label">r = 1</text>
+<circle cx="370" cy="370" r="3" fill="#344252"/>
+<circle id="foot" r="3.5" fill="#2263b6"/>
+<text id="pointLabel" class="geom-label" fill="#2263b6" dominant-baseline="central">P</text>
+</g>
+<g id="handle" tabindex="0" role="slider" aria-label="Winkel des Kreispunkts" aria-valuemin="0" aria-valuemax="360" aria-valuenow="45"><circle r="23" fill="transparent"/><circle r="13" fill="#2263b6" fill-opacity=".15"/><circle r="8" fill="#2263b6" stroke="white" stroke-width="2.5"/></g>
+</svg>
+<div class="legend"><span><i class="swatch" style="background:#2263b6"></i> Kosinus (x-Koordinate)</span><span><i class="swatch" style="background:#c3443c"></i> Sinus (y-Koordinate)</span><span><i class="swatch" style="background:#21805c"></i> Winkel α</span><span id="tanLegend" hidden><i class="swatch" style="background:#8050ad"></i> Tangens (an x = 1)</span></div></section>
+<aside class="panel" id="sidePanel"><div><div class="eyebrow">Winkel α</div><div class="angle" id="angleRead">45°</div><div class="rad" id="radRead"></div><div class="value cos"><span>cos α = x</span><strong id="cosRead"></strong></div><div class="value sin"><span>sin α = y</span><strong id="sinRead"></strong></div><div id="tanValue" class="value tan" hidden><span>tan α</span><strong id="tanRead"></strong></div><p id="tanNotice" hidden></p><div class="value"><span>Radius r</span><strong>1</strong></div></div>
+<div class="controls"><label for="slider">Winkel einstellen</label><input id="slider" type="range" min="0" max="360" step="0.1" value="45"><div class="ends"><span>0°</span><span>360°</span></div><div class="presets" id="presets"></div></div>
+<div class="options"><label class="check"><input type="checkbox" id="gridToggle" checked> Gitternetz (0,2)</label><label class="check"><input type="checkbox" id="labelsToggle" checked> Seitenbeschriftungen</label><label class="check"><input type="checkbox" id="tanToggle"> Tangens anzeigen</label><label class="check"><input type="checkbox" id="snapToggle"> Auf ganze Grad runden</label><button class="wide" id="focusBtn">Tafelansicht</button><p class="note">Der Winkel wird von der positiven x-Achse aus gegen den Uhrzeigersinn gemessen. Die Vorzeichen von Sinus und Kosinus hängen vom Quadranten ab.</p></div></aside></div></main>
+<button id="exitFocus">Tafelansicht beenden · Esc</button>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), svg=$('plot'), C=370,R=327,NS='http://www.w3.org/2000/svg';
+const attr=(el,values)=>{for(const [k,v] of Object.entries(values))el.setAttribute(k,v)};
+function make(name,values,parent,content){const e=document.createElementNS(NS,name);attr(e,values);if(content!==undefined)e.textContent=content;parent.appendChild(e);return e}
+function num(v,dec=3){if(Math.abs(v)<0.5*10**(-dec))v=0;return v.toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDigits:dec})}
+const grid=$('grid'),axes=$('axes');
+for(let i=-5;i<=5;i++){if(i===0)continue;const a=C+i*R/5;make('line',{x1:a,y1:18,x2:a,y2:722,stroke:'#e6ebf0','stroke-width':1},grid);make('line',{x1:18,y1:a,x2:722,y2:a,stroke:'#e6ebf0','stroke-width':1},grid)}
+make('line',{x1:24,y1:C,x2:718,y2:C,stroke:'#344252','stroke-width':1.7,'marker-end':'url(#arrow)'},axes);
+make('line',{x1:C,y1:716,x2:C,y2:22,stroke:'#344252','stroke-width':1.7,'marker-end':'url(#arrow)'},axes);
+for(let i=-5;i<=5;i++){if(i===0)continue;const a=C+i*R/5,b=C-i*R/5;make('line',{x1:a,y1:C-4,x2:a,y2:C+4,stroke:'#344252','stroke-width':1.3},axes);make('line',{x1:C-4,y1:b,x2:C+4,y2:b,stroke:'#344252','stroke-width':1.3},axes);make('text',{x:a,y:C+20,'text-anchor':'middle',class:'tick-label halo'},axes,num(i/5,1));make('text',{x:C-10,y:b+4,'text-anchor':'end',class:'tick-label halo'},axes,num(i/5,1))}
+make('text',{x:C-10,y:C+20,'text-anchor':'end',class:'tick-label halo'},axes,'0');make('text',{x:722,y:C-26,class:'axis-label'},axes,'x');make('text',{x:C+13,y:22,class:'axis-label'},axes,'y');
+let angle=45;const presets=[0,30,45,60,90,120,135,150,180,210,225,270,300,315,330,360];
+for(const a of presets){const b=document.createElement('button');b.textContent=a+'°';b.dataset.angle=a;b.addEventListener('click',()=>setAngle(a));$('presets').append(b)}
+function line(id,x1,y1,x2,y2){attr($(id),{x1,y1,x2,y2})}
+function position(id,x,y,show=true){attr($(id),{x,y,visibility:show?'visible':'hidden'})}
+function point(a,r){return [C+r*Math.cos(a),C-r*Math.sin(a)]}
+function setAngle(v){angle=Math.max(0,Math.min(360,Number(v)));if($('snapToggle').checked)angle=Math.round(angle);else angle=Math.round(angle*10)/10;render()}
+function renderTangent(co,si){
+ const show=$('tanToggle').checked, defined=Math.abs(co)>1e-10, tan=defined?si/co:NaN;
+ $('tanGroup').setAttribute('visibility',show?'visible':'hidden');$('tanLegend').hidden=!show;$('tanValue').hidden=!show;$('tanNotice').hidden=true;
+ $('tanRead').textContent=defined?num(tan):'nicht definiert';
+ const tx=C+R, top=18, bottom=722;
+ const targetY=defined?C-R*tan:C;
+ const endY=Math.max(top,Math.min(bottom,targetY));
+ const clipped=defined&&Math.abs(targetY-endY)>1e-7;
+ for(const id of ['tanRay','tanSegment','tanArrow','tanPoint','tanLabel','tanEdgeLabel'])$(id).setAttribute('visibility','hidden');
+ if(!show)return;
+ if(!defined){$('tanNotice').textContent='Bei 90° und 270° ist der Tangens nicht definiert.';$('tanNotice').hidden=false;position('tanEdgeLabel',tx-10,35);$('tanEdgeLabel').textContent='tan α nicht definiert';return;}
+ // The complete line through the origin meets x=1 even when P is in the left half-plane.
+ // Clip the construction at the visible border; the numerical value remains exact to display precision.
+ const rayX=clipped?C+R*(endY-C)/(targetY-C):tx;
+ line('tanRay',C,C,rayX,endY);$('tanRay').setAttribute('visibility','visible');
+ line('tanSegment',tx,C,tx,endY);$('tanSegment').setAttribute('visibility','visible');
+ if(clipped){const inward=endY===top?1:-1;attr($('tanArrow'),{d:`M ${tx-6} ${endY+inward*9} L ${tx} ${endY} L ${tx+6} ${endY+inward*9}`,visibility:'visible'});position('tanEdgeLabel',tx-12,endY===top?35:713);$('tanEdgeLabel').textContent='tan α = '+num(tan);$('tanNotice').textContent='Die Tangensstrecke reicht über den sichtbaren Bereich hinaus.';$('tanNotice').hidden=false;}
+ else attr($('tanPoint'),{cx:tx,cy:targetY,visibility:Math.abs(tan)>1e-10?'visible':'hidden'});
+ if($('labelsToggle').checked&&Math.abs(endY-C)>55)position('tanLabel',tx-12,(C+endY)/2);
+}
+function render(){const t=angle*Math.PI/180,co=Math.cos(t),si=Math.sin(t),x=C+R*co,y=C-R*si,dx=x-C,dy=y-C;
+attr($('triangle'),{d:`M ${C} ${C} L ${x} ${C} L ${x} ${y} Z`});line('horizontal',C,C,x,C);line('vertical',x,C,x,y);line('radius',C,C,x,y);attr($('foot'),{cx:x,cy:C});attr($('handle'),{transform:`translate(${x} ${y})`,'aria-valuenow':angle,'aria-valuetext':num(angle,1)+' Grad'});
+const q=Math.min(13,Math.abs(dx)*.3,Math.abs(dy)*.3),sx=Math.sign(dx),sy=Math.sign(dy);attr($('rightAngle'),{d:q>2?`M ${x-sx*q} ${C} L ${x-sx*q} ${C+sy*q} L ${x} ${C+sy*q}`:''});
+// A positive mathematical angle is drawn counterclockwise in SVG (sweep flag 0).
+// Split a full turn into two arcs because a single SVG arc cannot draw a full circle.
+const ar=58, start=[C+ar,C], end=point(t,ar), half=[C-ar,C];let arc='';if(angle===360)arc=`M ${start.join(' ')} A ${ar} ${ar} 0 0 0 ${half.join(' ')} A ${ar} ${ar} 0 0 0 ${start.join(' ')}`;else if(angle>0)arc=`M ${start.join(' ')} A ${ar} ${ar} 0 ${angle>180?1:0} 0 ${end.join(' ')}`;
+attr($('angleArc'),{d:arc});attr($('angleFill'),{d:angle===360?arc+' Z':arc?`M ${C} ${C} L ${start.join(' ')} ${arc.slice(arc.indexOf(' A'))} Z`:''});
+const labelT=angle===0?0.22:angle===360?Math.PI:t/2;const [ax,ay]=point(labelT,angle<18?94:83);position('angleText',ax,ay+(angle<12?-10:0));$('angleText').textContent=num(angle,1)+'°';
+const show=$('labelsToggle').checked;position('cosLabel',C+dx*.53,C+(dy<=0?37:-26),show&&Math.abs(dx)>95);position('sinLabel',x+(dx>=0?42:-42),C+dy*.53,show&&Math.abs(dy)>58);
+// Radius label placed on the exterior side of the triangle, near the outer part of the radius.
+const normalSign=(co*si>=0?1:-1);let rx=C+dx*.70-normalSign*si*19,ry=C+dy*.70-normalSign*co*19;position('rLabel',rx,ry,show&&Math.abs(dx)>28&&Math.abs(dy)>28);
+const px=x+co*22,py=y-si*22;position('pointLabel',px,py);attr($('pointLabel'),{'text-anchor':co>.25?'start':co<-.25?'end':'middle'});$('pointLabel').textContent='P';
+renderTangent(co,si);$('angleRead').textContent=num(angle,1)+'°';$('radRead').textContent=num(t,3)+' rad';$('cosRead').textContent=num(co);$('sinRead').textContent=num(si);$('slider').value=angle;for(const b of $('presets').children)b.classList.toggle('active',Number(b.dataset.angle)===angle);
+}
+function fromPointer(e){const matrix=svg.getScreenCTM();if(!matrix)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const s=p.matrixTransform(matrix.inverse()),dx=s.x-C,dy=C-s.y;if(Math.hypot(dx,dy)<6)return;let a=Math.atan2(dy,dx)*180/Math.PI;if(a<0)a+=360;if(Math.abs(a)<.05&&angle>180)a=360;setAngle(a)}
+let dragging=null;svg.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;if(!['handle','hitCircle'].some(id=>$(id).contains(e.target)))return;e.preventDefault();dragging=e.pointerId;svg.setPointerCapture(e.pointerId);fromPointer(e)});svg.addEventListener('pointermove',e=>{if(dragging===e.pointerId)fromPointer(e)});for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,e=>{if(dragging===e.pointerId)dragging=null});
+$('handle').addEventListener('keydown',e=>{let v=angle,step=e.shiftKey?10:1;if(['ArrowRight','ArrowUp'].includes(e.key))v+=step;else if(['ArrowLeft','ArrowDown'].includes(e.key))v-=step;else if(e.key==='Home')v=0;else if(e.key==='End')v=360;else return;e.preventDefault();if(v>360)v-=360;if(v<0)v+=360;setAngle(v)});
+$('slider').addEventListener('input',e=>setAngle(e.target.value));$('gridToggle').addEventListener('change',()=>grid.style.display=$('gridToggle').checked?'':'none');$('labelsToggle').addEventListener('change',render);$('snapToggle').addEventListener('change',()=>{$('slider').step=$('snapToggle').checked?'1':'0.1';setAngle(angle)});
+$('tanToggle').addEventListener('change',render);
+$('panelToggle').addEventListener('click',()=>{const collapsed=!$('sidePanel').hidden;$('sidePanel').hidden=collapsed;document.body.classList.toggle('panel-collapsed',collapsed);$('panelToggle').setAttribute('aria-expanded',String(!collapsed));$('panelToggleText').textContent=collapsed?'Wertebox ausklappen':'Wertebox einklappen';$('panelChevron').textContent=collapsed?'‹':'›';});
+$('focusBtn').addEventListener('click',()=>document.body.classList.add('full'));$('exitFocus').addEventListener('click',()=>document.body.classList.remove('full'));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('full')});render();
+</script></body></html>
