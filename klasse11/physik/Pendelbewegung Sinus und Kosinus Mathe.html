@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pendelbewegung & Sinus/Cosinus – x(t)=6,0·cos(2,0·t)</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#111;
+      --muted:#555;
+      --border:#e6e6e6;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:18px 16px 10px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    h1{
+      margin:0 0 6px 0;
+      font-size:20px;
+      font-weight:700;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:12px 16px 22px;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:14px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      box-shadow: 0 1px 10px rgba(0,0,0,0.04);
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:#fff;
+      font-size:13px;
+    }
+    label{ cursor:pointer; }
+    input[type="range"]{ width:180px; }
+    button{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:10px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    button:active{ transform: translateY(1px); }
+    .muted{ color:var(--muted); }
+    canvas{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .kpi{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:13px;
+      padding:10px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fff;
+      line-height:1.45;
+    }
+
+    @media (max-width: 900px){
+      .wrap{ grid-template-columns:1fr; }
+      input[type="range"]{ width:160px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pendelbewegung & Sinus/Cosinus</h1>
+    <p class="sub">
+      Modell: <b>x(t)=6,0·cos(2,0·t)</b> &nbsp;→&nbsp; links Graph (Cos + optional Sin), rechts Pendel-Animation (Auslenkung ∝ x(t)).
+    </p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="row">
+        <span class="pill"><b>A</b>=6,0</span>
+        <span class="pill"><b>ω</b>=2,0</span>
+        <span class="pill"><b>T</b>=2π/ω</span>
+
+        <span class="pill">
+          <label><input id="showSin" type="checkbox" checked> Sinus mit anzeigen</label>
+        </span>
+
+        <span class="pill">
+          <label class="muted">Zeitlupe</label>
+          <input id="speed" type="range" min="0.2" max="2.5" step="0.1" value="1.0">
+          <span id="speedLabel" class="muted">1.0×</span>
+        </span>
+
+        <button id="toggle">⏸ Pause</button>
+        <button id="reset">↺ Reset</button>
+      </div>
+
+      <canvas id="plot" width="900" height="420"></canvas>
+      <p class="muted" style="margin:10px 2px 0; font-size:13px;">
+        Tipp: Bei ω=2,0 ist die Periodendauer <b>T=π ≈ 3,14 s</b>. Cos startet bei <b>x(0)=+A</b>, Sin startet bei <b>0</b>.
+      </p>
+    </section>
+
+    <aside class="card">
+      <div class="row" style="justify-content:space-between;">
+        <b>Pendel</b>
+        <span class="muted" style="font-size:13px;">(vereinfachte 1D-Auslenkung)</span>
+      </div>
+
+      <canvas id="pendulum" width="520" height="420"></canvas>
+
+      <div class="kpi" id="kpi"></div>
+      <p class="muted" style="margin:10px 2px 0; font-size:13px;">
+        Das Pendel ist hier „didaktisch“: Die Kugel bewegt sich horizontal wie der Graphwert x(t).
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    // --- Parameter (fest gemäß Aufgabe) ---
+    const A = 6.0;        // Amplitude
+    const w = 2.0;        // Kreisfrequenz
+
+    // --- UI ---
+    const showSinEl = document.getElementById("showSin");
+    const speedEl   = document.getElementById("speed");
+    const speedLbl  = document.getElementById("speedLabel");
+    const toggleBtn = document.getElementById("toggle");
+    const resetBtn  = document.getElementById("reset");
+    const kpiEl     = document.getElementById("kpi");
+
+    // --- Canvas: Plot ---
+    const plot = document.getElementById("plot");
+    const pctx = plot.getContext("2d");
+
+    // --- Canvas: Pendulum ---
+    const pend = document.getElementById("pendulum");
+    const cctx = pend.getContext("2d");
+
+    // --- Zeitsteuerung ---
+    let running = true;
+    let t = 0;              // aktuelle Modellzeit (s)
+    let lastTs = null;
+
+    // Anzeige: Zeitraum im Plot (mehrere Perioden)
+    const T = 2*Math.PI / w;        // Periodendauer
+    const plotWindow = 3*T;         // z.B. 3 Perioden im Fenster
+    const dtSample = 0.01;          // Sampling für Kurven
+
+    function xCos(time){ return A*Math.cos(w*time); }
+    function xSin(time){ return A*Math.sin(w*time); }
+
+    function formatDE(n, digits=2){
+      // sehr simple "de"-Anzeige (Komma)
+      return n.toFixed(digits).replace(".", ",");
+    }
+
+    function clearCanvas(ctx, canvas){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+
+    // --- Plot zeichnen ---
+    function drawPlot(){
+      const W = plot.width, H = plot.height;
+
+      // Rahmen & Hintergrund
+      clearCanvas(pctx, plot);
+      pctx.fillStyle = "#fff";
+      pctx.fillRect(0,0,W,H);
+
+      const padL = 55, padR = 15, padT = 18, padB = 38;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+
+      // Achsen-Skalierung
+      const tMin = t - plotWindow*0.2;          // leicht "vorlaufend" links
+      const tMax = tMin + plotWindow;
+      const yMin = -A*1.15;
+      const yMax =  A*1.15;
+
+      const xPix = (time) => padL + (time - tMin) / (tMax - tMin) * innerW;
+      const yPix = (val)  => padT + (yMax - val) / (yMax - yMin) * innerH;
+
+      // Achsen
+      pctx.strokeStyle = "#ddd";
+      pctx.lineWidth = 1;
+
+      // horizontale Hilfslinien
+      const yTicks = 4;
+      for(let i=0;i<=yTicks;i++){
+        const yy = padT + i*(innerH/yTicks);
+        pctx.beginPath();
+        pctx.moveTo(padL, yy);
+        pctx.lineTo(padL+innerW, yy);
+        pctx.stroke();
+      }
+
+      // y=0 Achse
+      pctx.strokeStyle = "#bbb";
+      pctx.beginPath();
+      pctx.moveTo(padL, yPix(0));
+      pctx.lineTo(padL+innerW, yPix(0));
+      pctx.stroke();
+
+      // y-Achse
+      pctx.beginPath();
+      pctx.moveTo(padL, padT);
+      pctx.lineTo(padL, padT+innerH);
+      pctx.stroke();
+
+      // Labels
+      pctx.fillStyle = "#222";
+      pctx.font = "13px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      pctx.fillText("x(t)", 12, padT+12);
+      pctx.fillText("t (s)", padL+innerW-34, H-12);
+
+      // y Tick Labels (nur -A, 0, +A)
+      pctx.fillStyle = "#444";
+      pctx.font = "12px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      const yMarks = [-A, 0, A];
+      yMarks.forEach(v=>{
+        pctx.fillText(formatDE(v,1), 12, yPix(v)+4);
+      });
+
+      // Kurven zeichnen: cos (dunkler) und optional sin (heller/gestrichelt)
+      function drawCurve(fn, strokeStyle, dashed=false){
+        pctx.save();
+        pctx.strokeStyle = strokeStyle;
+        pctx.lineWidth = 2;
+        if(dashed) pctx.setLineDash([7,6]);
+        pctx.beginPath();
+        let started = false;
+        for(let time=tMin; time<=tMax; time+=dtSample){
+          const xx = xPix(time);
+          const yy = yPix(fn(time));
+          if(!started){ pctx.moveTo(xx,yy); started=true; }
+          else pctx.lineTo(xx,yy);
+        }
+        pctx.stroke();
+        pctx.restore();
+      }
+
+      drawCurve(xCos, "#111", false);
+      if(showSinEl.checked){
+        drawCurve(xSin, "#777", true);
+      }
+
+      // aktueller Punkt markieren
+      const xNow = xCos(t);
+      const px = xPix(t);
+      const py = yPix(xNow);
+
+      pctx.fillStyle = "#111";
+      pctx.beginPath();
+      pctx.arc(px, py, 5, 0, Math.PI*2);
+      pctx.fill();
+
+      // Senkrechte Zeitlinie
+      pctx.strokeStyle = "#bbb";
+      pctx.lineWidth = 1;
+      pctx.beginPath();
+      pctx.moveTo(px, padT);
+      pctx.lineTo(px, padT+innerH);
+      pctx.stroke();
+
+      // kleine Legende
+      pctx.fillStyle = "#111";
+      pctx.font = "12px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      pctx.fillText("cos", padL+8, padT+14);
+      if(showSinEl.checked){
+        pctx.fillStyle = "#777";
+        pctx.fillText("sin", padL+44, padT+14);
+      }
+    }
+
+    // --- Pendel zeichnen ---
+    function drawPendulum(){
+      const W = pend.width, H = pend.height;
+      clearCanvas(cctx, pend);
+
+      // Geometrie
+      const pivotX = W*0.5;
+      const pivotY = 70;
+      const length = 240;
+
+      // x(t) in "cm" → in Pixel umrechnen (didaktisch)
+      // Wir mappen [-A, +A] auf [-maxShift, +maxShift]
+      const maxShift = 120;
+      const xNow = xCos(t);
+      const shift = (xNow / A) * maxShift;
+
+      const bobX = pivotX + shift;
+      const bobY = pivotY + length;
+
+      // Hintergrund
+      cctx.fillStyle = "#fff";
+      cctx.fillRect(0,0,W,H);
+
+      // Aufhängung
+      cctx.strokeStyle = "#bbb";
+      cctx.lineWidth = 3;
+      cctx.beginPath();
+      cctx.moveTo(pivotX-70, pivotY);
+      cctx.lineTo(pivotX+70, pivotY);
+      cctx.stroke();
+
+      // Faden
+      cctx.strokeStyle = "#333";
+      cctx.lineWidth = 2;
+      cctx.beginPath();
+      cctx.moveTo(pivotX, pivotY);
+      cctx.lineTo(bobX, bobY);
+      cctx.stroke();
+
+      // Pivot Punkt
+      cctx.fillStyle = "#333";
+      cctx.beginPath();
+      cctx.arc(pivotX, pivotY, 5, 0, Math.PI*2);
+      cctx.fill();
+
+      // Bob (Kugel)
+      cctx.fillStyle = "#111";
+      cctx.beginPath();
+      cctx.arc(bobX, bobY, 18, 0, Math.PI*2);
+      cctx.fill();
+
+      // Mittellinie
+      cctx.strokeStyle = "#ddd";
+      cctx.lineWidth = 1;
+      cctx.beginPath();
+      cctx.moveTo(pivotX, pivotY);
+      cctx.lineTo(pivotX, bobY+40);
+      cctx.stroke();
+
+      // Skala unten (Auslenkung)
+      const baseY = bobY + 55;
+      cctx.strokeStyle = "#ddd";
+      cctx.lineWidth = 1;
+      cctx.beginPath();
+      cctx.moveTo(pivotX - maxShift, baseY);
+      cctx.lineTo(pivotX + maxShift, baseY);
+      cctx.stroke();
+
+      cctx.fillStyle = "#444";
+      cctx.font = "12px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      cctx.fillText("-A", pivotX - maxShift - 18, baseY + 4);
+      cctx.fillText("+A", pivotX + maxShift + 6,  baseY + 4);
+
+      // Marker
+      cctx.fillStyle = "#111";
+      cctx.beginPath();
+      cctx.arc(pivotX + shift, baseY, 5, 0, Math.PI*2);
+      cctx.fill();
+    }
+
+    function updateKPI(){
+      const x = xCos(t);
+      const v = -A*w*Math.sin(w*t);          // Ableitung von A cos(wt)
+      const a = -A*w*w*Math.cos(w*t);        // zweite Ableitung
+
+      kpiEl.innerHTML =
+        `<b>Werte bei t=${formatDE(t,2)} s</b><br>` +
+        `x(t)= ${formatDE(x,2)}<br>` +
+        `v(t)= ${formatDE(v,2)}<br>` +
+        `a(t)= ${formatDE(a,2)}<br><br>` +
+        `<span class="muted">Formeln:</span><br>` +
+        `x(t)=A·cos(ωt),&nbsp; v(t)=−Aω·sin(ωt),&nbsp; a(t)=−Aω²·cos(ωt)`;
+    }
+
+    function render(){
+      drawPlot();
+      drawPendulum();
+      updateKPI();
+    }
+
+    function tick(ts){
+      if(lastTs === null) lastTs = ts;
+      const dtReal = (ts - lastTs) / 1000; // Sekunden
+      lastTs = ts;
+
+      speedLbl.textContent = `${Number(speedEl.value).toFixed(1)}×`;
+
+      if(running){
+        const speed = Number(speedEl.value);
+        t += dtReal * speed;
+      }
+
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    toggleBtn.addEventListener("click", ()=>{
+      running = !running;
+      toggleBtn.textContent = running ? "⏸ Pause" : "▶️ Weiter";
+    });
+
+    resetBtn.addEventListener("click", ()=>{
+      t = 0;
+      lastTs = null;
+      render();
+    });
+
+    showSinEl.addEventListener("change", render);
+    speedEl.addEventListener("input", render);
+
+    // Start
+    render();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
