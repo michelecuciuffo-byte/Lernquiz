@@ -58,11 +58,12 @@ const toolbar=$('.toolbar'), toolbarTools=$('#toolbar-tools'), toggleTools=$('#t
 function setToolbar(open){
   const oldHeight=toolbar.offsetHeight, oldScroll=window.scrollY;
   toolbarTools.hidden=!open;toggleTools.setAttribute('aria-expanded',String(open));
-  $('#tooltogglelabel').textContent=open?'Werkzeugleiste einklappen':'Werkzeugleiste ausklappen';
+  $('#tooltogglelabel').textContent=open?'Werkzeugkiste einklappen':'Werkzeugkiste ausklappen';
   document.documentElement.style.setProperty('--toolbar-height',toolbar.offsetHeight+'px');
   if(oldScroll>oldHeight)window.scrollTo({top:Math.max(0,oldScroll+toolbar.offsetHeight-oldHeight),behavior:'instant'});
 }
-toggleTools.onclick=()=>setToolbar(toolbarTools.hidden);setToolbar(true);
+ toggleTools.onclick=()=>setToolbar(toolbarTools.hidden);setToolbar(false);
+ const toolbarHint=document.createElement('p');toolbarHint.className='small';toolbarHint.textContent='Tipp: Klappe die Werkzeugkiste oben bei Bedarf aus, um dir Notizen zu machen.';$('#step-content-0 h1').after(toolbarHint);
 new ResizeObserver(()=>document.documentElement.style.setProperty('--toolbar-height',toolbar.offsetHeight+'px')).observe(toolbar);
 for(const id of ['pen-width','eraser-size']){const el=$('#'+id);const update=()=>$('#'+id+'-value').textContent=Number(el.value)+' px';el.addEventListener('input',update);update();}
 function setMode(m){
