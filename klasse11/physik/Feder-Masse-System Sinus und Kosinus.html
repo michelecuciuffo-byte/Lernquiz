@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feder-Schwingung & Sinus/Cosinus – x(t)=6,0·cos(2,0·t)</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#111;
+      --muted:#555;
+      --border:#e6e6e6;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:18px 16px 10px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    h1{ margin:0 0 6px 0; font-size:20px; font-weight:700; }
+    .sub{ margin:0; color:var(--muted); font-size:14px; line-height:1.35; }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:12px 16px 22px;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:14px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      box-shadow: 0 1px 10px rgba(0,0,0,0.04);
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:#fff;
+      font-size:13px;
+    }
+    .muted{ color:var(--muted); }
+    input[type="range"]{ width:180px; }
+    button{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:10px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    button:active{ transform: translateY(1px); }
+    canvas{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .kpi{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:13px;
+      padding:10px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fff;
+      line-height:1.45;
+    }
+    @media (max-width: 900px){
+      .wrap{ grid-template-columns:1fr; }
+      input[type="range"]{ width:160px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Feder-Schwingung & Sinus/Cosinus</h1>
+    <p class="sub">
+      Modell: <b>x(t)=6,0·cos(2,0·t)</b> &nbsp;→&nbsp; links Graph (Cos + optional Sin), rechts Feder-Masse-System (Masse bewegt sich vertikal).
+    </p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="row">
+        <span class="pill"><b>A</b>=6,0</span>
+        <span class="pill"><b>ω</b>=2,0</span>
+        <span class="pill"><b>T</b>=2π/ω</span>
+
+        <span class="pill">
+          <label><input id="showSin" type="checkbox" checked> Sinus mit anzeigen</label>
+        </span>
+
+        <span class="pill">
+          <label class="muted">Zeitlupe</label>
+          <input id="speed" type="range" min="0.2" max="2.5" step="0.1" value="1.0">
+          <span id="speedLabel" class="muted">1.0×</span>
+        </span>
+
+        <button id="toggle">⏸ Pause</button>
+        <button id="reset">↺ Reset</button>
+      </div>
+
+      <canvas id="plot" width="900" height="420"></canvas>
+      <p class="muted" style="margin:10px 2px 0; font-size:13px;">
+        Bei ω=2,0 ist die Periodendauer <b>T=π ≈ 3,14 s</b>. Cos startet bei <b>x(0)=+A</b>.
+      </p>
+    </section>
+
+    <aside class="card">
+      <div class="row" style="justify-content:space-between;">
+        <b>Feder-Masse-System</b>
+        <span class="muted" style="font-size:13px;">(Auslenkung nach oben/unten)</span>
+      </div>
+
+      <canvas id="spring" width="520" height="420"></canvas>
+
+      <div class="kpi" id="kpi"></div>
+      <p class="muted" style="margin:10px 2px 0; font-size:13px;">
+        Die Masse bewegt sich vertikal. Die Feder wird passend gedehnt/gestaucht.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    // --- Parameter (fest gemäß Aufgabe) ---
+    const A = 6.0;        // Amplitude
+    const w = 2.0;        // Kreisfrequenz
+    const T = 2*Math.PI / w;
+
+    // --- UI ---
+    const showSinEl = document.getElementById("showSin");
+    const speedEl   = document.getElementById("speed");
+    const speedLbl  = document.getElementById("speedLabel");
+    const toggleBtn = document.getElementById("toggle");
+    const resetBtn  = document.getElementById("reset");
+    const kpiEl     = document.getElementById("kpi");
+
+    // --- Canvas: Plot ---
+    const plot = document.getElementById("plot");
+    const pctx = plot.getContext("2d");
+
+    // --- Canvas: Spring ---
+    const spring = document.getElementById("spring");
+    const sctx = spring.getContext("2d");
+
+    // --- Zeitsteuerung ---
+    let running = true;
+    let t = 0;
+    let lastTs = null;
+
+    // Plot-Fenster
+    const plotWindow = 3*T;
+    const dtSample = 0.01;
+
+    function xCos(time){ return A*Math.cos(w*time); }
+    function xSin(time){ return A*Math.sin(w*time); }
+
+    function formatDE(n, digits=2){
+      return n.toFixed(digits).replace(".", ",");
+    }
+
+    function clearCanvas(ctx, canvas){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+
+    // --- Plot zeichnen ---
+    function drawPlot(){
+      const W = plot.width, H = plot.height;
+      clearCanvas(pctx, plot);
+      pctx.fillStyle = "#fff";
+      pctx.fillRect(0,0,W,H);
+
+      const padL = 55, padR = 15, padT = 18, padB = 38;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+
+      const tMin = t - plotWindow*0.2;
+      const tMax = tMin + plotWindow;
+      const yMin = -A*1.15;
+      const yMax =  A*1.15;
+
+      const xPix = (time) => padL + (time - tMin) / (tMax - tMin) * innerW;
+      const yPix = (val)  => padT + (yMax - val) / (yMax - yMin) * innerH;
+
+      // Grid
+      pctx.strokeStyle = "#ddd";
+      pctx.lineWidth = 1;
+      const yTicks = 4;
+      for(let i=0;i<=yTicks;i++){
+        const yy = padT + i*(innerH/yTicks);
+        pctx.beginPath();
+        pctx.moveTo(padL, yy);
+        pctx.lineTo(padL+innerW, yy);
+        pctx.stroke();
+      }
+
+      // Achsen
+      pctx.strokeStyle = "#bbb";
+      pctx.beginPath();
+      pctx.moveTo(padL, yPix(0));
+      pctx.lineTo(padL+innerW, yPix(0));
+      pctx.stroke();
+
+      pctx.beginPath();
+      pctx.moveTo(padL, padT);
+      pctx.lineTo(padL, padT+innerH);
+      pctx.stroke();
+
+      // Labels
+      pctx.fillStyle = "#222";
+      pctx.font = "13px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      pctx.fillText("x(t)", 12, padT+12);
+      pctx.fillText("t (s)", padL+innerW-34, H-12);
+
+      // y Labels (-A, 0, +A)
+      pctx.fillStyle = "#444";
+      pctx.font = "12px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      [-A,0,A].forEach(v => pctx.fillText(formatDE(v,1), 12, yPix(v)+4));
+
+      function drawCurve(fn, strokeStyle, dashed=false){
+        pctx.save();
+        pctx.strokeStyle = strokeStyle;
+        pctx.lineWidth = 2;
+        if(dashed) pctx.setLineDash([7,6]);
+        pctx.beginPath();
+        let started = false;
+        for(let time=tMin; time<=tMax; time+=dtSample){
+          const xx = xPix(time);
+          const yy = yPix(fn(time));
+          if(!started){ pctx.moveTo(xx,yy); started=true; }
+          else pctx.lineTo(xx,yy);
+        }
+        pctx.stroke();
+        pctx.restore();
+      }
+
+      drawCurve(xCos, "#111", false);
+      if(showSinEl.checked){
+        drawCurve(xSin, "#777", true);
+      }
+
+      // aktueller Punkt
+      const xNow = xCos(t);
+      const px = xPix(t);
+      const py = yPix(xNow);
+
+      pctx.fillStyle = "#111";
+      pctx.beginPath();
+      pctx.arc(px, py, 5, 0, Math.PI*2);
+      pctx.fill();
+
+      pctx.strokeStyle = "#bbb";
+      pctx.beginPath();
+      pctx.moveTo(px, padT);
+      pctx.lineTo(px, padT+innerH);
+      pctx.stroke();
+
+      // Legende
+      pctx.fillStyle = "#111";
+      pctx.font = "12px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      pctx.fillText("cos", padL+8, padT+14);
+      if(showSinEl.checked){
+        pctx.fillStyle = "#777";
+        pctx.fillText("sin", padL+44, padT+14);
+      }
+    }
+
+    // --- Feder zeichnen (Zickzack) ---
+    function drawSpringPath(ctx, x, yTop, yBottom, coils=10, amp=18){
+      const len = yBottom - yTop;
+      const step = len / (coils*2);
+
+      ctx.beginPath();
+      ctx.moveTo(x, yTop);
+
+      // Start gerade
+      ctx.lineTo(x, yTop + step);
+
+      let dir = 1;
+      let y = yTop + step;
+      for(let i=0;i<coils*2-2;i++){
+        y += step;
+        const xx = x + dir*amp;
+        ctx.lineTo(xx, y);
+        dir *= -1;
+      }
+
+      // Ende gerade
+      ctx.lineTo(x, yBottom - step);
+      ctx.lineTo(x, yBottom);
+      ctx.stroke();
+    }
+
+    // --- Feder-Masse-System zeichnen ---
+    function drawSpring(){
+      const W = spring.width, H = spring.height;
+      clearCanvas(sctx, spring);
+
+      // Hintergrund
+      sctx.fillStyle = "#fff";
+      sctx.fillRect(0,0,W,H);
+
+      // Aufhängung (Decke)
+      const topY = 60;
+      sctx.strokeStyle = "#bbb";
+      sctx.lineWidth = 4;
+      sctx.beginPath();
+      sctx.moveTo(60, topY);
+      sctx.lineTo(W-60, topY);
+      sctx.stroke();
+
+      // Auslenkung in Pixel: [-A, +A] -> [-maxShift, +maxShift]
+      // Hier definieren wir: +x(t) bedeutet "nach unten" (typisch: Auslenkung nach unten positiv).
+      const maxShift = 110;
+      const xNow = xCos(t);
+      const shift = (xNow / A) * maxShift;
+
+      // Feder/Masse Geometrie
+      const anchorX = W/2;
+      const springTop = topY;
+      const restLength = 190;
+      const springBottom = springTop + restLength + shift; // gedehnt/gestaucht
+      const massW = 90, massH = 55;
+
+      const massX = anchorX - massW/2;
+      const massY = springBottom; // Masse hängt direkt am Federende
+
+      // Feder
+      sctx.strokeStyle = "#333";
+      sctx.lineWidth = 2;
+      drawSpringPath(sctx, anchorX, springTop, springBottom, 10, 16);
+
+      // Haken am Federende
+      sctx.fillStyle = "#333";
+      sctx.beginPath();
+      sctx.arc(anchorX, springBottom, 4, 0, Math.PI*2);
+      sctx.fill();
+
+      // Masse (Block)
+      sctx.fillStyle = "#111";
+      sctx.fillRect(massX, massY, massW, massH);
+
+      // Hilfslinie: Ruhelage
+      const eqY = springTop + restLength;
+      sctx.strokeStyle = "#ddd";
+      sctx.lineWidth = 1;
+      sctx.beginPath();
+      sctx.moveTo(40, eqY);
+      sctx.lineTo(W-40, eqY);
+      sctx.stroke();
+
+      sctx.fillStyle = "#444";
+      sctx.font = "12px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      sctx.fillText("Ruhelage", 44, eqY - 6);
+
+      // Marker: aktuelle Lage
+      sctx.strokeStyle = "#bbb";
+      sctx.beginPath();
+      sctx.moveTo(40, springBottom);
+      sctx.lineTo(W-40, springBottom);
+      sctx.stroke();
+
+      sctx.fillStyle = "#444";
+      sctx.fillText("aktuell", 44, springBottom - 6);
+
+      // Skala rechts (±A)
+      const scaleX = W - 55;
+      sctx.strokeStyle = "#ddd";
+      sctx.beginPath();
+      sctx.moveTo(scaleX, eqY - maxShift);
+      sctx.lineTo(scaleX, eqY + maxShift);
+      sctx.stroke();
+
+      sctx.fillStyle = "#444";
+      sctx.fillText("-A", scaleX + 8, eqY - maxShift + 4);
+      sctx.fillText("+A", scaleX + 8, eqY + maxShift + 4);
+
+      // Punkt auf Skala
+      sctx.fillStyle = "#111";
+      sctx.beginPath();
+      sctx.arc(scaleX, eqY + shift, 5, 0, Math.PI*2);
+      sctx.fill();
+    }
+
+    function updateKPI(){
+      const x = xCos(t);
+      const v = -A*w*Math.sin(w*t);
+      const a = -A*w*w*Math.cos(w*t);
+
+      kpiEl.innerHTML =
+        `<b>Werte bei t=${formatDE(t,2)} s</b><br>` +
+        `x(t)= ${formatDE(x,2)}<br>` +
+        `v(t)= ${formatDE(v,2)}<br>` +
+        `a(t)= ${formatDE(a,2)}<br><br>` +
+        `<span class="muted">Formeln:</span><br>` +
+        `x(t)=A·cos(ωt),&nbsp; v(t)=−Aω·sin(ωt),&nbsp; a(t)=−Aω²·cos(ωt)`;
+    }
+
+    function render(){
+      drawPlot();
+      drawSpring();
+      updateKPI();
+    }
+
+    function tick(ts){
+      if(lastTs === null) lastTs = ts;
+      const dtReal = (ts - lastTs) / 1000;
+      lastTs = ts;
+
+      speedLbl.textContent = `${Number(speedEl.value).toFixed(1)}×`;
+
+      if(running){
+        t += dtReal * Number(speedEl.value);
+      }
+
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    toggleBtn.addEventListener("click", ()=>{
+      running = !running;
+      toggleBtn.textContent = running ? "⏸ Pause" : "▶️ Weiter";
+    });
+
+    resetBtn.addEventListener("click", ()=>{
+      t = 0;
+      lastTs = null;
+      render();
+    });
+
+    showSinEl.addEventListener("change", render);
+    speedEl.addEventListener("input", render);
+
+    render();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
