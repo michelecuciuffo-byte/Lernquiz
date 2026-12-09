@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Die Haut – Biologiequiz | Klasse 8</title>
+  <style>
+    /* ==========================================================
+       1. Designgrundlagen und allgemeines Seitenlayout
+       ========================================================== */
+    :root {
+      --ink: #20342f; --muted: #587069; --accent: #216956;
+      --accent-dark: #175241; --paper: #fff; --bg: #f0f5f2;
+      --line: #dce8e1; --green: #17613e; --green-bg: #edf8ef;
+      --red: #943b38; --red-bg: #fff1ef; --gold: #a56d13;
+      --shadow: 0 8px 26px #173a2910;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #337dc5; outline-offset: 4px; }
+    .shell { max-width: 930px; padding: 32px 22px 54px; margin: auto; }
+    .eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1, h2, p { margin: 0; }
+    /* ==========================================================
+       2. Titelbereich und Fortschrittsanzeige
+       ========================================================== */
+    .hero { border-radius: 22px; background: linear-gradient(125deg,#174d40,#28775e); color: white; padding: 32px 36px; position: relative; overflow: hidden; }
+    .hero .eyebrow { color: #d1eee1; }
+    .hero h1 { font-size: clamp(2.2rem,5vw,3.2rem); line-height: 1.14; letter-spacing: -.045em; margin: 9px 0 12px; }
+    .hero p { color: #e6f4ec; max-width: 610px; }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-art { position: absolute; width: 205px; height: 205px; right: -25px; bottom: -40px; opacity: .20; pointer-events: none; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; font-size: .85rem; color: #e2f5e8; font-weight: 600; }
+    .progress-card { position: sticky; top: 0; z-index: 3; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: 15px 20px; margin: 20px 0 25px; box-shadow: var(--shadow); }
+    .progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; font-weight: 650; }
+    .score { color: var(--accent-dark); display: flex; align-items: center; gap: 6px; }
+    .progress-track { height: 8px; border-radius: 99px; background: #e4eee8; overflow: hidden; margin-top: 10px; }
+    .progress-fill { width: 0; height: 100%; background: #2e8668; border-radius: inherit; transition: width .25s ease; }
+    .instruction { color: var(--muted); font-size: .92rem; margin-bottom: 20px; }
+    /* ==========================================================
+       3. Fragenkarten und Antwortmöglichkeiten
+       ========================================================== */
+    .question { background: white; border: 1px solid var(--line); border-radius: 17px; padding: 24px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 115px; }
+    .question-head { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 18px; }
+    .number { background: #e5f1ea; color: var(--accent-dark); font-size: .83rem; font-weight: 800; border-radius: 10px; width: 37px; height: 37px; flex: 0 0 37px; display: grid; place-items: center; }
+    .topic { font-size: .76rem; color: var(--muted); font-weight: 700; letter-spacing: .055em; text-transform: uppercase; }
+    .question h2 { font-size: 1.1rem; line-height: 1.45; margin-top: 3px; }
+    .answers { display: grid; gap: 9px; }
+    .answer { border: 1px solid #d6e3db; border-radius: 11px; background: #fff; color: var(--ink); padding: 11px 14px; width: 100%; display: flex; align-items: center; gap: 11px; text-align: left; cursor: pointer; transition: background .15s, border-color .15s; }
+    .answer:not([aria-disabled="true"]):hover { background: #f2f8f4; border-color: #75a38c; }
+    .letter { flex: 0 0 28px; width: 28px; height: 28px; border: 1px solid #dce7df; background: #f3f7f4; color: #426357; border-radius: 7px; display: grid; place-items: center; font-size: .8rem; font-weight: 750; }
+    .answer-text { flex: 1; }
+    .answer[aria-disabled="true"] { cursor: default; }
+    .answer.correct { border-color: #75b58e; background: var(--green-bg); color: var(--green); }
+    .answer.wrong { border-color: #dca39b; background: var(--red-bg); color: var(--red); }
+    .answer.correct .letter { background: #ccebd5; border-color: #b6dfc3; color: var(--green); }
+    .answer.wrong .letter { background: #f7d8d3; border-color: #eec1b9; color: var(--red); }
+    .answer.unselected { color: #65756e; background: #f9fbfa; }
+    .answer-state { font-size: .8rem; font-weight: 750; }
+    /* ==========================================================
+       4. Sofortfeedback, Pokale und Gesamtauswertung
+       ========================================================== */
+    .feedback { border-radius: 10px; padding: 13px 15px; margin-top: 15px; font-size: .93rem; }
+    .feedback[hidden], .result[hidden], .jump[hidden] { display: none; }
+    .feedback.good { background: var(--green-bg); color: var(--green); }
+    .feedback.bad { background: #fff4ea; color: #754b26; }
+    .feedback-title { font-weight: 750; display: flex; gap: 7px; align-items: center; margin-bottom: 3px; }
+    .trophy { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .jump { margin-top: 12px; border: none; background: transparent; padding: 4px 0; color: var(--accent-dark); font-weight: 700; font-size: .88rem; cursor: pointer; }
+    .jump:hover { text-decoration: underline; }
+    .result { border: 1px solid var(--line); background: white; border-radius: 20px; padding: 30px 24px; text-align: center; box-shadow: var(--shadow); scroll-margin-top: 120px; }
+    .result .eyebrow { color: var(--muted); margin: 8px 0; }
+    .result h2 { font-size: 1.65rem; line-height: 1.3; }
+    .big-score { font-size: 2.8rem; font-weight: 800; letter-spacing: -.05em; color: var(--accent-dark); margin: 8px 0 0; }
+    .result-description { color: var(--muted); max-width: 540px; margin: 6px auto 20px; }
+    .result-stats { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; margin-bottom: 23px; }
+    .result-stats strong { display: block; font-size: 1.25rem; }
+    .result-stats span { font-size: .85rem; color: var(--muted); }
+    .primary, .secondary { border-radius: 10px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+    .primary { color: white; background: var(--accent); border: 1px solid var(--accent); }
+    .primary:hover { background: var(--accent-dark); }
+    .secondary { color: var(--accent-dark); background: white; border: 1px solid #a9c5b5; }
+    .secondary:hover { background: #edf5ef; }
+    .controls { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; }
+    footer { color: var(--muted); font-size: .79rem; text-align: center; margin-top: 24px; }
+    @media (max-width: 560px) {
+      .shell { padding: 14px 12px 32px; }
+      .hero { padding: 24px 20px; border-radius: 16px; }
+      .hero-art { opacity: .12; }
+      .progress-card { padding: 12px 14px; margin: 14px 0 18px; }
+      .question { padding: 17px 14px; }
+      .question h2 { font-size: 1.02rem; }
+      .answer { padding: 11px 9px; gap: 8px; font-size: .93rem; }
+      .answer-state { font-size: .7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <!-- ========================================================
+       5. Seitenstruktur
+       ======================================================== -->
+  <main class="shell" id="top">
+    <header class="hero">
+      <svg class="hero-art" viewBox="0 0 180 180" fill="none" aria-hidden="true"><rect x="12" y="20" width="145" height="115" rx="25" stroke="white" stroke-width="3"/><path d="M14 48 Q34 29 54 48 T94 48 T134 48 T154 48 M14 76 Q34 57 54 76 T94 76 T134 76 T154 76 M14 104 Q34 85 54 104 T94 104 T134 104 T154 104 M80 21 Q75 50 91 69 Q104 86 82 121" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M80 20 L69 1 M124 130 V159 M105 159 H144" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="hero-content">
+        <div class="eyebrow">Biologie · Klasse 8 · Sinnesorgane</div>
+        <h1>Die Haut</h1>
+        <p>Funktionen, Gefahren und Forschung – überprüfe dein Wissen über unser vielseitigstes Sinnes- und Schutzorgan.</p>
+        <div class="hero-tags"><span>12 Fragen</span><span>3 Antwortmöglichkeiten</span><span>Sofortauswertung</span></div>
+      </div>
+    </header>
+    <section class="progress-card" aria-label="Quizfortschritt">
+      <div class="progress-top"><span id="progressText">0 von 12 beantwortet</span><span class="score" id="scoreText">0 / 12 Punkte</span></div>
+      <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Beantwortete Fragen" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+    </section>
+    <p class="instruction">Wähle bei jeder Frage genau eine Antwort aus. Du erfährst sofort, ob sie richtig ist, und erhältst eine kurze Erklärung. Für jede beim ersten Versuch richtige Antwort bekommst du einen Punkt und einen kleinen Pokal.</p>
+    <section id="questions" aria-label="Quizfragen"></section>
+    <section class="result" id="result" aria-label="Gesamtauswertung" hidden>
+      <div id="resultTrophy" aria-hidden="true"></div>
+      <div class="eyebrow">Dein Quizergebnis</div>
+      <h2 id="resultTitle" tabindex="-1"></h2>
+      <div class="big-score" id="resultScore"></div>
+      <p class="result-description" id="resultDescription"></p>
+      <div class="result-stats"><div><strong id="resultPercent"></strong><span>Richtig beantwortet</span></div><div><strong id="resultCorrect"></strong><span>Richtige Antworten</span></div><div><strong id="resultWrong"></strong><span>Falsche Antworten</span></div></div>
+      <div class="controls"><button type="button" class="primary" id="restart">Quiz wiederholen</button><button type="button" class="secondary" id="review">Antworten ansehen</button></div>
+    </section>
+    <footer>Biologie · Klasse 8 · Lernquiz zum Thema Haut</footer>
+    <noscript>Bitte aktiviere JavaScript in deinem Browser, um das Quiz zu bearbeiten.</noscript>
+  </main>
+  <script>
+    'use strict';
+    /* ==========================================================
+       6. Fragenkatalog
+       correct: Index der richtigen Antwort (0, 1 oder 2).
+       Die Reihenfolge wird bei jedem neuen Durchlauf gemischt.
+       ========================================================== */
+    const QUESTIONS = [
+      { topic: 'Sinnesorgan', question: 'Warum zählt die Haut zu den Sinnesorganen?', answers: ['Sie besitzt spezialisierte Sinnesrezeptoren und Nervenendigungen, die Reize erfassen.', 'Sie erkennt Reize hauptsächlich durch Veränderungen der Durchblutung.', 'Sie erfasst mechanische Reize ausschließlich über die Schweißdrüsen.'], correct: 0, explanation: 'Rezeptoren und freie Nervenendigungen nehmen verschiedene Reize auf. Über Nerven gelangen Signale zum zentralen Nervensystem.' },
+      { topic: 'Reizwahrnehmung', question: 'Welche Kombination von Reizen kann die Haut unmittelbar erfassen?', answers: ['Druck, Feuchtigkeit, Licht und Wärme', 'Berührung, Druck, Temperatur und schädigende Reize', 'Druck, Luftfeuchtigkeit, Gerüche und Schmerz'], correct: 1, explanation: 'Die Haut besitzt unter anderem Mechanorezeptoren, Thermorezeptoren und Nozizeptoren. Feuchtigkeit wird vor allem aus Temperatur- und Berührungsreizen erschlossen.' },
+      { topic: 'Schutz und Temperatur', question: 'Wie trägt die Haut an einem heißen Sommertag zur Regulation der Körpertemperatur bei?', answers: ['Die Hautgefäße verengen sich und die Schweißproduktion nimmt zu.', 'Die Hautgefäße erweitern sich und die Schweißproduktion nimmt ab.', 'Die Hautgefäße erweitern sich und die Schweißproduktion nimmt zu.'], correct: 2, explanation: 'Eine stärkere Hautdurchblutung erleichtert die Wärmeabgabe. Verdunstender Schweiß entzieht dem Körper zusätzlich Wärme, sofern die Umgebungsbedingungen dies erlauben.' },
+      { topic: 'Hautalterung', question: 'Welcher äußere Einfluss trägt besonders stark zur vorzeitigen Alterung sonnenexponierter Haut bei?', answers: ['UV-Strahlung bei wiederholter Sonnenexposition', 'Häufiger Kontakt mit trockener Umgebungsluft', 'Wiederholte Schwankungen der Außentemperatur'], correct: 0, explanation: 'UV-Strahlung fördert unter anderem den Abbau von Kollagen und Veränderungen der elastischen Fasern. Dadurch können Falten und Pigmentveränderungen entstehen.' },
+      { topic: 'UV-Strahlung', question: 'Welche Größenordnung wurde im zugehörigen Video für den Anteil von UV-Licht an der Hautalterung genannt?', answers: ['Ungefähr 40 Prozent', 'Ungefähr 60 Prozent', 'Bis zu etwa 80 Prozent'], correct: 2, explanation: 'Im ursprünglichen Quiz wird die Größenordnung von bis zu 80 % genannt. Solche Angaben beziehen sich auf sichtbare Hautalterung in bestimmten Untersuchungen und sind keine feste Prozentzahl für jeden Menschen.' },
+      { topic: 'Hautkrebsrisiko', question: 'Welche Situation erhöht das Hautkrebsrisiko besonders?', answers: ['Regelmäßiger Aufenthalt im Freien mit konsequentem UV-Schutz', 'Wiederholte Sonnenbrände, insbesondere bereits in jungen Jahren', 'Häufige Hautreizung durch trockene Luft ohne zusätzliche UV-Belastung'], correct: 1, explanation: 'UV-Strahlung kann die DNA von Hautzellen schädigen. Wiederholte Sonnenbrände erhöhen das Risiko für Hautkrebs; auch UV-Belastung ohne sichtbaren Sonnenbrand kann schädlich sein.' },
+      { topic: 'Hautkrebsarten', question: 'Welche Hautkrebsart ist besonders dafür bekannt, frühzeitig Metastasen bilden zu können?', answers: ['Das Basalzellkarzinom (Basaliom)', 'Das Plattenepithelkarzinom der Haut', 'Das maligne Melanom (schwarzer Hautkrebs)'], correct: 2, explanation: 'Das maligne Melanom kann sich vergleichsweise früh über Blut- und Lymphbahnen ausbreiten. Auch andere Hautkrebsarten müssen ärztlich abgeklärt und behandelt werden.' },
+      { topic: 'ABCDE-Regel', question: 'Welches Muttermal zeigt nach der ABCDE-Regel mehrere auffällige Merkmale?', answers: ['Ein seit Jahren unverändertes, gleichmäßig hellbraunes und symmetrisches Muttermal', 'Ein asymmetrisches Muttermal mit unregelmäßigem Rand und mehreren Farbtönen', 'Ein kleines, rundes und gleichmäßig braunes Muttermal ohne erkennbare Veränderung'], correct: 1, explanation: 'A steht für Asymmetrie, B für Begrenzung, C für Colour (Farbe), D für Durchmesser und E für Entwicklung (in manchen Varianten auch Erhabenheit). Die Regel hilft bei der Früherkennung, ersetzt aber keine ärztliche Untersuchung.' },
+      { topic: 'Tastsinn', question: 'Warum ist der Tastsinn auch dann wichtig, wenn wir gut sehen können?', answers: ['Er übermittelt Informationen über Oberflächen, Druck und Körperkontakt, die das Sehen allein nicht liefern kann.', 'Er ermöglicht die Orientierung hauptsächlich dann, wenn der Gleichgewichtssinn ausfällt.', 'Er dient vor allem dazu, die vom Auge wahrgenommenen Formen unverändert zu bestätigen.'], correct: 0, explanation: 'Der Tastsinn liefert eigenständige Informationen, etwa über die Beschaffenheit von Gegenständen. Berührungen spielen außerdem bei der körperlichen und sozialen Entwicklung eine Rolle.' },
+      { topic: 'Entwicklung', question: 'In welchem Lebensabschnitt beginnt sich die Fähigkeit zur Wahrnehmung von Berührungsreizen zu entwickeln?', answers: ['In den ersten Lebenswochen nach der Geburt', 'Erst wenn gezieltes Greifen im Säuglingsalter möglich wird', 'Bereits während der Entwicklung im Mutterleib'], correct: 2, explanation: 'Der Tastsinn entwickelt sich bereits vor der Geburt. Die Empfindlichkeit einzelner Körperregionen und die Verarbeitung der Reize entwickeln sich im Laufe der Schwangerschaft weiter.' },
+      { topic: 'Botulinumtoxin', question: 'Wie kann Botox die Bildung bestimmter mimischer Falten vorübergehend vermindern?', answers: ['Es vergrößert das Volumen des Gewebes unter den Falten.', 'Es hemmt die Signalübertragung vom Nerv auf den Muskel.', 'Es verstärkt die Bildung von Kollagen in den oberen Hautschichten.'], correct: 1, explanation: 'Botulinumtoxin hemmt die Freisetzung des Botenstoffs Acetylcholin an bestimmten Nervenendigungen. Dadurch kann sich der behandelte Muskel vorübergehend weniger stark zusammenziehen.' },
+      { topic: 'Akne', question: 'Warum kann Akne während der Pubertät vermehrt auftreten?', answers: ['Hormonelle Veränderungen können die Talgproduktion steigern und die Verstopfung von Haarfollikeln begünstigen.', 'Hormonelle Veränderungen steigern vor allem die Schweißbildung, wodurch Schweißdrüsen verstopfen.', 'Hormonelle Veränderungen schwächen vor allem die Pigmentbildung, wodurch Pickel entstehen.'], correct: 0, explanation: 'Bei Akne wirken unter anderem eine erhöhte Talgproduktion, Verhornungsstörungen am Haarfollikel, Bakterien und Entzündungsreaktionen zusammen. Sie ist nicht einfach eine Folge mangelnder Hygiene.' }
+    ];
+    /* ==========================================================
+       7. Hilfsfunktionen und Zustandsverwaltung
+       ========================================================== */
+    const TOTAL = QUESTIONS.length;
+    const $ = id => document.getElementById(id);
+    const state = { answered: new Map(), points: 0 };
+    const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function trophy(size = 22, color = '#b67a19') {
+      return `<svg class="trophy" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0V3Z" fill="${color}" fill-opacity=".22" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 5H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4M12 15v5m-5 1h10" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    function shuffled(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+    function scrollToElement(element, focus = false) {
+      if (focus) element.focus({ preventScroll: true });
+      element.scrollIntoView({ behavior: motionReduced.matches ? 'instant' : 'smooth', block: 'start' });
+    }
+    /* ==========================================================
+       8. Fragen aufbauen und Antwortreihenfolge mischen
+       ========================================================== */
+    function renderQuestions() {
+      $('questions').replaceChildren();
+      QUESTIONS.forEach((question, index) => {
+        const card = document.createElement('article');
+        card.className = 'question'; card.id = `question-${index}`;
+        card.setAttribute('aria-labelledby', `heading-${index}`);
+        card.innerHTML = `<div class="question-head"><div class="number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</div><div><div class="topic">${question.topic}</div><h2 id="heading-${index}" tabindex="-1"><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Frage ${index + 1}: </span>${question.question}</h2></div></div><div class="answers"></div><div class="feedback" role="status" aria-atomic="true" hidden></div><button type="button" class="jump" hidden></button>`;
+        const answerContainer = card.querySelector('.answers');
+        shuffled(question.answers.map((text, originalIndex) => ({ text, originalIndex }))).forEach((answer, position) => {
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = 'answer';
+          button.dataset.originalIndex = String(answer.originalIndex);
+          button.innerHTML = `<span class="letter" aria-hidden="true">${'ABC'[position]}</span><span class="answer-text"></span><span class="answer-state"></span>`;
+          button.querySelector('.answer-text').textContent = answer.text;
+          button.addEventListener('click', () => handleAnswer(index, answer.originalIndex));
+          answerContainer.append(button);
+        });
+        $('questions').append(card);
+      });
+    }
+    /* ==========================================================
+       9. Sofortauswertung einzelner Antworten
+       ========================================================== */
+    function handleAnswer(index, selected) {
+      if (state.answered.has(index)) return;
+      const question = QUESTIONS[index];
+      const isCorrect = selected === question.correct;
+      state.answered.set(index, isCorrect);
+      if (isCorrect) state.points++;
+      const card = $(`question-${index}`);
+      card.querySelectorAll('.answer').forEach(button => {
+        const original = Number(button.dataset.originalIndex);
+        button.setAttribute('aria-disabled', 'true');
+        const label = button.querySelector('.answer-state');
+        if (original === question.correct) { button.classList.add('correct'); label.textContent = '✓ Richtig'; }
+        else if (original === selected) { button.classList.add('wrong'); label.textContent = '✕ Falsch'; }
+        else button.classList.add('unselected');
+      });
+      const feedback = card.querySelector('.feedback');
+      feedback.classList.add(isCorrect ? 'good' : 'bad');
+      feedback.innerHTML = `<div class="feedback-title">${isCorrect ? trophy() + 'Richtig! +1 Punkt' : 'Nicht ganz richtig.'}</div><div>${question.explanation}</div>`;
+      feedback.hidden = false;
+      updateProgress();
+      const jump = card.querySelector('.jump');
+      jump.hidden = false;
+      jump.textContent = state.answered.size === TOTAL ? 'Zur Gesamtauswertung →' : 'Zur nächsten offenen Frage →';
+      jump.addEventListener('click', () => {
+        if (state.answered.size === TOTAL) scrollToElement($('result'));
+        else {
+          let next = QUESTIONS.findIndex((_, i) => i > index && !state.answered.has(i));
+          if (next === -1) next = QUESTIONS.findIndex((_, i) => !state.answered.has(i));
+          scrollToElement($(`heading-${next}`), true);
+        }
+      }, { once: false });
+      if (state.answered.size === TOTAL) {
+        document.querySelectorAll('.jump').forEach(button => { button.textContent = 'Zur Gesamtauswertung →'; });
+        showResult();
+      }
+    }
+    /* ==========================================================
+       10. Punktestand, Pokalstufen und Neustart
+       ========================================================== */
+    function updateProgress() {
+      const answered = state.answered.size;
+      $('progressText').textContent = `${answered} von ${TOTAL} beantwortet`;
+      $('scoreText').innerHTML = trophy(18) + `${state.points} / ${TOTAL} Punkte`;
+      $('progressTrack').setAttribute('aria-valuenow', String(answered));
+      $('progressFill').style.width = `${100 * answered / TOTAL}%`;
+    }
+    function showResult() {
+      const points = state.points;
+      const percent = Math.round(points / TOTAL * 100);
+      let title, description, color;
+      if (points === TOTAL) { title = 'Goldpokal – alles richtig!'; description = 'Du hast alle Fragen korrekt beantwortet und kennst dich mit dem Thema Haut sehr gut aus.'; color = '#b67a19'; }
+      else if (points >= 10) { title = 'Silberpokal – sehr gut!'; description = 'Du hast das Thema sehr gut verstanden. Schau dir die wenigen Fragen, bei denen du unsicher warst, noch einmal an.'; color = '#72858d'; }
+      else if (points >= 7) { title = 'Bronzepokal – gut gemacht!'; description = 'Du hast bereits vieles verstanden. Wiederhole die Erklärungen zu den falsch beantworteten Fragen.'; color = '#a56843'; }
+      else { title = 'Weiter üben lohnt sich!'; description = 'Lies dir die Rückmeldungen in Ruhe durch und wiederhole das Quiz anschließend.'; color = '#4d806a'; }
+      $('resultTrophy').innerHTML = points >= 7 ? trophy(72, color) : `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5a8 8 0 0 1 9 2v14a8 8 0 0 0-9-2V5Zm18 0a8 8 0 0 0-9 2v14a8 8 0 0 1 9-2V5Z" fill="#e5f1ea" stroke="${color}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+      $('resultTitle').textContent = title;
+      $('resultScore').textContent = `${points} / ${TOTAL}`;
+      $('resultDescription').textContent = description;
+      $('resultPercent').textContent = `${percent} %`;
+      $('resultCorrect').textContent = String(points);
+      $('resultWrong').textContent = String(TOTAL - points);
+      $('result').hidden = false;
+    }
+    function resetQuiz() {
+      state.answered.clear(); state.points = 0;
+      $('result').hidden = true;
+      renderQuestions(); updateProgress();
+      window.scrollTo({ top: 0, behavior: motionReduced.matches ? 'instant' : 'smooth' });
+      $('heading-0').focus({ preventScroll: true });
+    }
+    /* ==========================================================
+       11. Initialisierung
+       ========================================================== */
+    $('restart').addEventListener('click', resetQuiz);
+    $('review').addEventListener('click', () => {
+      const firstWrong = QUESTIONS.findIndex((_, i) => state.answered.get(i) === false);
+      scrollToElement($(`heading-${firstWrong < 0 ? 0 : firstWrong}`), true);
+    });
+    renderQuestions(); updateProgress();
+  </script>
+</body>
+</html>
